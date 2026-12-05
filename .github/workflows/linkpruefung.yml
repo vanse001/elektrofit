@@ -1,0 +1,21 @@
+name: Wöchentliche Linkprüfung
+
+# Läuft jeden Montag um 6:00 Uhr (UTC). Ist ein Ziel tot, schlägt der Lauf fehl
+# und GitHub schickt eine E-Mail an den Kontoinhaber.
+on:
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pruefen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python werkzeuge/pruefe_links.py
