@@ -2,3 +2,9 @@ kurzadresse,ziel,beschreibung
 b1/test,https://github.com/vanse001/elektrofit,Testlink – prüft die Weiterleitung
 b1/test-video,https://player.mediadelivery.net/play/832727/4943e5a5-d9ea-4096-8386-f64a63429f45,Testvideo – Rechenvideo Musterbeispiel Ohmsches Gesetz (v15)
 b1/ohm-t4-v12,https://player.mediadelivery.net/play/832727/4943e5a5-d9ea-4096-8386-f64a63429f45,Test für langen QR-Code – zeigt vorläufig auf das Testvideo; vor dem Druck neu vergeben
+b1/ohm-q1,https://elektrofit.at/selbstcheck/b1/ohm/#d1,Selbstcheck Ohmsches Gesetz (Buch) – D1 Blitzcheck
+b1/ohm-q2,https://elektrofit.at/selbstcheck/b1/ohm/#d14,Selbstcheck Ohmsches Gesetz (Buch) – D14 Die Meisterleiter
+b1/ohm-t1-q1,https://elektrofit.at/selbstcheck/b1/ohm/#d9,Selbstcheck Ohmsches Gesetz (Training 1) – D9 Formel-Puzzle
+b1/ohm-t2-q1,https://elektrofit.at/selbstcheck/b1/ohm/#d2,Selbstcheck Ohmsches Gesetz (Training 2) – D2 Höher oder tiefer?
+b1/ohm-t3-q1,https://elektrofit.at/selbstcheck/b1/ohm/#d3,Selbstcheck Ohmsches Gesetz (Training 3) – D3 Einheitensprint
+b1/ohm-t4-q1,https://elektrofit.at/selbstcheck/b1/ohm/#d6,Selbstcheck Ohmsches Gesetz (Training 4) – D6 Fehlerjagd
