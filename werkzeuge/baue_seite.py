@@ -25,7 +25,7 @@ VORLAGE = """<!DOCTYPE html>
 <meta name="robots" content="noindex">
 <meta http-equiv="refresh" content="0; url={ziel}">
 <link rel="canonical" href="{ziel}">
-<script>location.replace({ziel_js});</script>
+<script>var z={ziel_js};if(location.hash&&z.indexOf("#")<0)z+=location.hash;location.replace(z);</script>
 </head>
 <body>
 <p>Du wirst weitergeleitet. Falls nicht: <a href="{ziel}">hier tippen</a>.</p>

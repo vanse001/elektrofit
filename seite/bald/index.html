@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Kommt bald – Elektrofit</title>
+<style>
+  body { margin:0; font-family:Inter, system-ui, -apple-system, "Segoe UI", sans-serif; color:#2b2f36; background:#fff; }
+  .balken { height:8px; background:#0e5d66; }
+  main { max-width:640px; margin:0 auto; padding:40px 24px; }
+  .k { font-size:12px; font-weight:800; color:#0e5d66; letter-spacing:.04em; }
+  h1 { color:#0e5d66; margin:6px 0 12px; }
+  .akzent { display:inline-block; background:#f4c400; padding:2px 8px; font-weight:700; }
+  p { line-height:1.5; }
+</style>
+</head>
+<body>
+<div class="balken"></div>
+<main>
+  <div class="k" id="art">ELEKTROFIT</div>
+  <h1>Hier entsteht gerade etwas.</h1>
+  <p><span class="akzent">Kommt bald</span></p>
+  <p>Zu dieser Stelle im Buch gibt es bald zusätzliche Infos. Der QR-Code bleibt gültig – schau später wieder vorbei.</p>
+</main>
+<script>
+  var a = { m: "MEHR DAZU", v: "VIDEO", t: "TRAINING", l: "LÖSUNGEN", g: "GRAFIK" }[(location.hash.match(/([a-z])\d+$/) || [])[1]];
+  if (a) document.getElementById("art").textContent = "ELEKTROFIT · " + a;
+</script>
+</body>
+</html>
