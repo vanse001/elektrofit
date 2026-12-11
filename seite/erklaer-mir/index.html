@@ -7,7 +7,8 @@
 <title>Erklär’s mir – Elektrofit</title>
 <!--
   Seite „Erklär’s mir“ (Regeln_ErklaerMir_Intros A 3, Michael 03.12.2026):
-  QR-Code → Kurzadresse → diese Seite. Oben läuft das Intro, darunter stehen zwei echte Knöpfe.
+  QR-Code → Kurzadresse → diese Seite. Oben läuft das Intro (startet von selbst), darunter stehen zwei echte Knöpfe.
+  Seit 11.12.2026 sind auch die zwei gezeichneten Knöpfe der Schlusskarte antippbar (Bunny player.js meldet das Ende).
   „Ja“ startet das eigentliche Versuchsvideo, „Nein“ schließt die Seite.
   Aufruf: https://elektrofit.at/erklaer-mir/#i=<Bunny-ID Intro>&v=<Bunny-ID Video>&t=<Titel>
 -->
@@ -21,6 +22,13 @@
   header h1 { font-size:22px; margin:2px 0 0; line-height:1.2; }
   .player { position:relative; width:100%; padding-top:56.25%; background:#000; }
   .player iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+  /* Antippbare Flächen genau über den gezeichneten Knöpfen der Schlusskarte (Intro 1920 × 1080) */
+  .karte { position:absolute; inset:0; display:none; pointer-events:none; }   /* Player-Steuerung bleibt bedienbar */
+  .karte.an { display:block; }
+  .karte button { pointer-events:auto; position:absolute; background:transparent; border:0; border-radius:999px; cursor:pointer; padding:0; }
+  .karte button:focus-visible, .karte button:hover { outline:3px solid var(--gelb); outline-offset:2px; }
+  .karte .kja { left:11.8%; top:51.3%; width:36.4%; height:10.2%; }
+  .karte .knein { left:49%; top:50.7%; width:39.8%; height:11.5%; }
   .frage { padding:18px 18px 4px; }
   .etikett { display:inline-block; background:var(--petrol); color:var(--gelb); font-size:11px; font-weight:800;
              letter-spacing:.06em; padding:3px 8px; border-radius:3px; }
@@ -49,7 +57,7 @@
 <div class="app">
   <header><div class="k">ELEKTROFIT</div><h1>Erklär’s mir</h1></header>
   <div id="inhalt">
-    <div class="player"><iframe id="film" title="Video" allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+    <div class="player"><iframe id="film" title="Video" allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe><div class="karte" id="karte"><button class="kja" id="kja" type="button" aria-label="Ja – ich häng fest. Erklär’s mir!"></button><button class="knein" id="knein" type="button" aria-label="Nein – ich probier’s zuerst selbst."></button></div></div>
     <div id="wahl">
       <div class="frage">
         <span class="etikett">EHRLICH JETZT</span>
@@ -75,6 +83,7 @@
     <p>Du kannst diese Seite jetzt schließen. Kommst du nicht weiter, scanne den QR-Code einfach noch einmal.</p>
   </div>
 </div>
+<script src="https://assets.mediadelivery.net/playerjs/playerjs-latest.min.js"></script>
 <script>
 (function () {
   var BIBLIOTHEK = "832727";
@@ -95,15 +104,37 @@
     return;
   }
   if (p.t) document.title = "Erklär’s mir · " + p.t + " – Elektrofit";
-  film.src = quelle(p.i, false);
-  document.getElementById("ja").addEventListener("click", function () {
+  var karte = document.getElementById("karte");
+  var imIntro = true;
+  // Intro startet von selbst (Browser spielen es ggf. stumm ab – Untertitel sind im Bild).
+  // Am Ende steht die Schlusskarte: Dann liegen antippbare Flächen über ihren zwei Knöpfen.
+  function beobachten() {
+    if (!window.playerjs) return;
+    var pl = new playerjs.Player(film);
+    pl.on("ready", function () {
+      pl.on("timeupdate", function (d) {
+        if (imIntro && d && d.duration && d.duration - d.seconds < 1.2) karte.classList.add("an");
+      });
+      pl.on("ended", function () { if (imIntro) karte.classList.add("an"); });
+    });
+  }
+  function zeigeIntro(start) {
+    imIntro = true; karte.classList.remove("an");
+    film.src = quelle(p.i, start); beobachten();
+  }
+  function ja() {
+    imIntro = false; karte.classList.remove("an");
     film.src = quelle(p.v, true);
     document.getElementById("wahl").style.display = "none";
     document.getElementById("nochmal").style.display = "inline-block";
     window.scrollTo(0, 0);
-  });
+  }
+  zeigeIntro(true);
+  document.getElementById("ja").addEventListener("click", ja);
+  document.getElementById("kja").addEventListener("click", ja);
+  document.getElementById("knein").addEventListener("click", function () { document.getElementById("nein").click(); });
   document.getElementById("nochmal").addEventListener("click", function () {
-    film.src = quelle(p.i, false);
+    zeigeIntro(true);
     document.getElementById("wahl").style.display = "";
     this.style.display = "none";
   });
