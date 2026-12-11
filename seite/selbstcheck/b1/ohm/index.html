@@ -317,7 +317,7 @@ const QUATSCH = [
   ['Föhn an 230 V: 0,02 A', false, 'Ein Föhn heizt – rund 8 A sind realistisch.'],
   ['Heizwiderstand im Toaster: 50 Ω', true, 'Gibt bei 230 V rund 4,6 A.'],
   ['Smartphone-Ladegerät an 230 V: 0,1 A', true, 'Kleines Gerät, kleiner Strom.'],
-  ['Kühlschrank an 230 V: 230 kA', false, '230 000 A – so viel Strom fließt nicht einmal beim Blitz im Haushalt.'],
+  ['Kühlschrank an 230 V: 230 kA', false, '230 000 A – so viel erreichen nicht einmal die meisten Blitze. Realistisch sind rund 0,7 A.'],
   ['Widerstand einer 1,5 m langen Geräteleitung: 2000 Ω', false, 'Leitungen haben nur Milliohm bis wenige Ohm – sonst käme kaum Strom an.']];
 function d13(el) { binaer(el, QUATSCH, 'Quatsch', 'Realistisch', 'Klingt der Wert realistisch? Entscheide schnell – das trainiert den Schritt „Plausibel?“.'); }
 
@@ -325,7 +325,8 @@ function d13(el) { binaer(el, QUATSCH, 'Quatsch', 'Realistisch', 'Klingt der Wer
 function aufgabeOhm() {
   const g = pick(['I', 'R', 'U']);
   let U, R, I;
-  if (g === 'I') { U = pick([6, 9, 12, 24, 230]); R = pick([2, 3, 4, 6, 12, 23, 46, 100, 460]); I = U / R; }
+  // Netzspannung nur mit Gerätewiderständen, sonst kämen unrealistische 20 … 115 A heraus („Plausibel?“)
+  if (g === 'I') { U = pick([6, 9, 12, 24, 230]); R = U === 230 ? pick([23, 46, 100, 460]) : pick([2, 3, 4, 6, 12, 100]); I = U / R; }
   if (g === 'R') { U = pick([12, 24, 230]); I = pick([0.5, 1.5, 2, 4, 0.25, 0.1]); R = U / I; }
   if (g === 'U') { R = pick([4, 10, 47, 100, 220]); I = pick([0.5, 0.2, 2, 0.05, 1.5]); U = R * I; }
   const r3 = (x) => Number(x.toPrecision(3));
