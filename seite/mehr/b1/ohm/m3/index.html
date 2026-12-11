@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Was ist ein Pt1000-Fühler? – Mehr dazu</title>
+<style>
+  :root { --petrol:#0e5d66; --gelb:#f4c400; --anth:#2b2f36; --grau:#4a5465; --hell:#eceff2; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:Inter, system-ui, -apple-system, "Segoe UI", sans-serif; color:var(--anth); background:#fff; font-size:17px; line-height:1.5; }
+  .balken { height:8px; background:var(--petrol); }
+  main { max-width:640px; margin:0 auto; padding:22px 20px 40px; }
+  .kopf { font-size:12px; font-weight:800; color:var(--petrol); letter-spacing:.04em; }
+  .bezug { font-size:14px; color:var(--grau); margin-top:2px; }
+  h1 { color:var(--petrol); font-size:26px; line-height:1.2; margin:10px 0 18px; }
+  h2 { display:inline-block; background:var(--petrol); color:var(--gelb); font-size:12px; font-weight:800; letter-spacing:.05em; text-transform:uppercase; padding:3px 8px; margin:26px 0 8px; }
+  p { margin:0 0 10px; }
+  figure { margin:0; position:relative; }
+  figure img { width:100%; height:auto; display:block; border-radius:4px; }
+  .lupe { position:absolute; right:3%; bottom:6%; background:#fff; border:1px solid var(--petrol); color:var(--petrol); font-size:12px; font-weight:700; padding:2px 7px; border-radius:3px; }
+  ol.teile { margin:10px 0 0; padding-left:22px; }
+  ol.teile li { margin-bottom:4px; }
+  .merk { border-top:1px solid var(--petrol); border-bottom:1px solid var(--petrol); padding:10px 0; margin:16px 0 0; font-weight:700; }
+  .merk span { background:var(--gelb); padding:0 4px; }
+  svg { width:100%; height:auto; display:block; }
+  .fuss { margin-top:30px; font-size:14px; color:var(--grau); }
+</style>
+</head>
+<body>
+<div class="balken"></div>
+<main>
+  <div class="kopf">MEHR DAZU</div>
+  <div class="bezug">zu Beispiel OHM 14 · Temperaturfühler Pt1000</div>
+  <h1>Was ist ein Pt1000-Fühler?</h1>
+
+  <figure>
+    <img src="pt1000.jpg" width="1026" height="767" alt="Einschraub-Temperaturfühler mit Schutzrohr, Gewinde und Anschlusskopf; daneben der eigentliche Pt1000-Messwiderstand">
+    <span class="lupe">stark vergrößert</span>
+  </figure>
+
+  <h2>Das siehst du</h2>
+  <ol class="teile">
+    <li><b>Schutzrohr</b> aus Edelstahl – ein schützender Mantel.</li>
+    <li><b>Gewinde</b> mit Sechskant – damit wird der Fühler eingeschraubt.</li>
+    <li><b>Anschlusskopf</b> – hier wird das Kabel angeklemmt.</li>
+    <li><b>Der eigentliche Pt1000</b> (rechts, stark vergrößert): ein winziger Messwiderstand. Er sitzt vorne in der Spitze des Schutzrohrs.</li>
+  </ol>
+
+  <h2>Wo wird er eingesetzt?</h2>
+  <p>Zum Beispiel in einer Heizung: Der Fühler ist in das Vorlaufrohr oder in den Warmwasserspeicher eingeschraubt. Die Regelung erfährt so ständig, wie warm das Wasser ist, und schaltet danach Brenner und Pumpe.</p>
+
+  <h2>Wie funktioniert er?</h2>
+  <p><b>Pt</b> steht für Platin, <b>1000</b> für 1000&nbsp;Ω bei 0&nbsp;°C.</p>
+  <p>Wird das Platin wärmer, steigt sein Widerstand – gleichmäßig, um rund 3,85&nbsp;Ω je Grad. Aus dem Widerstand kann die Regelung deshalb genau auf die Temperatur schließen.</p>
+
+  <h2>Die Kennlinie</h2>
+  <svg viewBox="0 0 600 400" role="img" aria-label="Kennlinie: Widerstand des Pt1000 steigt von 1000 Ohm bei 0 Grad Celsius auf 1385 Ohm bei 100 Grad Celsius">
+    <g font-family="Inter, system-ui, sans-serif" font-size="22" fill="#2b2f36">
+      <g stroke="#d5dae1" stroke-width="1.2">
+        <line x1="100" y1="250" x2="560" y2="250"/><line x1="100" y1="185" x2="560" y2="185"/>
+        <line x1="100" y1="120" x2="560" y2="120"/>
+        <line x1="192" y1="40" x2="192" y2="315"/><line x1="284" y1="40" x2="284" y2="315"/>
+        <line x1="376" y1="40" x2="376" y2="315"/><line x1="468" y1="40" x2="468" y2="315"/>
+        <line x1="560" y1="40" x2="560" y2="315"/>
+      </g>
+      <g stroke="#2b2f36" stroke-width="2" fill="none">
+        <line x1="100" y1="315" x2="588" y2="315"/><path d="M578 309 L590 315 L578 321"/>
+        <line x1="100" y1="315" x2="100" y2="14"/><path d="M94 25 L100 13 L106 25"/>
+      </g>
+      <g text-anchor="middle">
+        <text x="100" y="344">0</text><text x="192" y="344">20</text><text x="284" y="344">40</text>
+        <text x="376" y="344">60</text><text x="468" y="344">80</text><text x="560" y="344">100</text>
+      </g>
+      <g text-anchor="end">
+        <text x="90" y="322">1000</text><text x="90" y="257">1100</text><text x="90" y="192">1200</text><text x="90" y="127">1300</text>
+      </g>
+      <text x="590" y="380" text-anchor="end"><tspan font-style="italic">ϑ</tspan> in °C</text>
+      <text x="112" y="22"><tspan font-style="italic">R</tspan> in Ω</text>
+      <line x1="100" y1="64.75" x2="560" y2="64.75" stroke="#2b2f36" stroke-width="1.4" stroke-dasharray="6 5"/>
+      <text x="90" y="72" text-anchor="end" font-weight="700">1385</text>
+      <line x1="100" y1="315" x2="560" y2="64.75" stroke="#0e5d66" stroke-width="2.6"/>
+      <text x="330" y="170" fill="#0e5d66" font-weight="700" stroke="#fff" stroke-width="6" paint-order="stroke" transform="rotate(-28.5 330 170)">Pt1000</text>
+    </g>
+  </svg>
+
+  <h2>Und in deinem Beispiel?</h2>
+  <p>Die Regelung kann einen Widerstand nicht direkt „sehen“. Sie schickt deshalb einen kleinen, bekannten Messstrom durch den Fühler und misst die Spannung daran. Wie das zusammenhängt, rechnest du im Beispiel selbst aus.</p>
+  <p class="merk"><span>Merk dir:</span> Pt1000 = Platin-Messwiderstand mit 1000&nbsp;Ω bei 0&nbsp;°C. Je wärmer, desto größer der Widerstand.</p>
+
+  <p class="fuss">Weiter geht’s im Buch bei Beispiel OHM 14.</p>
+</main>
+</body>
+</html>

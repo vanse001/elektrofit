@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Kleiner Denkanstoß gefällig? – Mehr dazu</title>
+<style>
+  :root { --petrol:#0e5d66; --gelb:#f4c400; --anth:#2b2f36; --grau:#4a5465; --hell:#eceff2; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:Inter, system-ui, -apple-system, "Segoe UI", sans-serif; color:var(--anth); background:#fff; font-size:17px; line-height:1.5; }
+  .balken { height:8px; background:var(--petrol); }
+  main { max-width:640px; margin:0 auto; padding:22px 20px 40px; }
+  .kopf { font-size:12px; font-weight:800; color:var(--petrol); letter-spacing:.04em; }
+  .bezug { font-size:14px; color:var(--grau); margin-top:2px; }
+  h1 { color:var(--petrol); font-size:26px; line-height:1.2; margin:10px 0 18px; }
+  h2 { display:inline-block; background:var(--petrol); color:var(--gelb); font-size:12px; font-weight:800; letter-spacing:.05em; text-transform:uppercase; padding:3px 8px; margin:26px 0 8px; }
+  p { margin:0 0 10px; }
+  figure { margin:0; position:relative; }
+  figure img { width:100%; height:auto; display:block; border-radius:4px; }
+  .lupe { position:absolute; right:3%; bottom:6%; background:#fff; border:1px solid var(--petrol); color:var(--petrol); font-size:12px; font-weight:700; padding:2px 7px; border-radius:3px; }
+  ol.teile { margin:10px 0 0; padding-left:22px; }
+  ol.teile li { margin-bottom:4px; }
+  .merk { border-top:1px solid var(--petrol); border-bottom:1px solid var(--petrol); padding:10px 0; margin:16px 0 0; font-weight:700; }
+  .merk span { background:var(--gelb); padding:0 4px; }
+  .achtung { border-left:4px solid var(--gelb); padding:2px 0 2px 12px; margin:12px 0; }
+  .denk { font-size:19px; }
+  .denk p { margin-bottom:14px; }
+  mark { background:var(--gelb); color:var(--anth); padding:0 3px; }
+  svg { width:100%; height:auto; display:block; }
+  .fuss { margin-top:30px; font-size:14px; color:var(--grau); }
+</style>
+</head>
+<body>
+<div class="balken"></div>
+<main class="denk">
+  <div class="kopf">MEHR DAZU</div>
+  <div class="bezug">zu Beispiel OHM&nbsp;T4-10 · Typenschild lesen</div>
+  <h1>Kleiner Denkanstoß gefällig?</h1>
+  <svg viewBox="0 0 600 250" role="img" aria-label="Typenschild des Netzteils, die Zeile Output ist gelb markiert">
+    <g font-family="Inter, system-ui, sans-serif" fill="#2b2f36">
+      <rect x="20" y="10" width="560" height="230" rx="10" fill="#eceff2" stroke="#2b2f36" stroke-width="2"/>
+      <text x="45" y="55" font-size="26" font-weight="800">Steckernetzteil SN-18-12</text>
+      <text x="45" y="105" font-size="24">Input: 230&nbsp;V ~ 50 Hz 0,3&nbsp;A</text>
+      <rect x="36" y="128" width="470" height="40" fill="#f4c400"/>
+      <text x="45" y="157" font-size="24" font-weight="700">Output: 12&nbsp;V ⎓ 1,5&nbsp;A max.</text>
+      <text x="45" y="210" font-size="22">nur für trockene Räume</text>
+    </g>
+  </svg><p style="margin-top:14px">Unter „Output“ steht, was das Netzteil liefert: 12&nbsp;V und <b>höchstens</b> 1,5&nbsp;A.</p><p>Schätze ab, welcher Strom bei 12&nbsp;V durch die Heizfolie mit 4&nbsp;Ω fließen würde. Liegt er über oder unter 1,5&nbsp;A?</p>
+  <p class="fuss">Weiter geht’s in Training 4 bei Beispiel OHM&nbsp;T4-10.</p>
+</main>
+</body>
+</html>
