@@ -12,7 +12,6 @@ wird nur die Liste geändert – der gedruckte QR-Code bleibt gültig.
 | `seite/` | Startseite und Fehlerseite |
 | `werkzeuge/baue_seite.py` | baut aus `seite/` und `links.csv` die Website (`_site/`) und prüft das Schema |
 | `seite/selbstcheck/b<Buch>/<Kürzel>/` | digitale Selbstchecks je Thema (statisch, laufen nur im Browser) |
-| `seite/erklaer-mir/` | Seite „Erklär’s mir“: Intro + zwei Knöpfe, „Ja“ startet das Versuchsvideo (Aufruf `#i=<Intro-ID>&v=<Video-ID>&t=<Titel>`, IDs aus Bunny Stream) |
 | `seite/dateien/b<Buch>/<Kürzel>/` | Trainings als PDF |
 | `seite/loesungen/b<Buch>/<Kürzel>/` | Lösungsdokument (Kapitel und Trainings, Sprungmarken `#buch`, `#t1-2-3-3` …) |
 | `seite/grafik/b<Buch>/<Kürzel>/<Nr>/` | „Grafik antippen → groß“, aus dem fertigen Kapitel-HTML geschnitten |
