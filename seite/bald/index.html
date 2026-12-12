@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Kommt bald – Elektrofit</title>
+<title>Kommt bald</title>
 <style>
   body { margin:0; font-family:Inter, system-ui, -apple-system, "Segoe UI", sans-serif; color:#2b2f36; background:#fff; }
   .balken { height:8px; background:#0e5d66; }
@@ -18,14 +18,14 @@
 <body>
 <div class="balken"></div>
 <main>
-  <div class="k" id="art">ELEKTROFIT</div>
+  <div class="k" id="art" hidden></div>
   <h1>Hier entsteht gerade etwas.</h1>
   <p><span class="akzent">Kommt bald</span></p>
   <p>Zu dieser Stelle im Buch gibt es bald zusätzliche Infos. Der QR-Code bleibt gültig – schau später wieder vorbei.</p>
 </main>
 <script>
   var a = { m: "MEHR DAZU", v: "VIDEO", t: "TRAINING", l: "LÖSUNGEN", g: "GRAFIK" }[(location.hash.match(/([a-z])\d+$/) || [])[1]];
-  if (a) document.getElementById("art").textContent = "ELEKTROFIT · " + a;
+  if (a) { var k = document.getElementById("art"); k.textContent = a; k.hidden = false; }
 </script>
 </body>
 </html>

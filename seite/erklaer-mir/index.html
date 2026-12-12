@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Erklär’s mir – Elektrofit</title>
+<title>Erklär’s mir</title>
 <!--
   Seite „Erklär’s mir“ (Regeln_ErklaerMir_Intros A 3, Michael 03.12.2026):
   QR-Code → Kurzadresse → diese Seite. Oben läuft das Intro (startet von selbst), darunter stehen zwei echte Knöpfe.
@@ -55,7 +55,7 @@
 </head>
 <body>
 <div class="app">
-  <header><div class="k">ELEKTROFIT</div><h1>Erklär’s mir</h1></header>
+  <header><div class="k" id="thema" hidden></div><h1>Erklär’s mir</h1></header>
   <div id="inhalt">
     <div class="player"><iframe id="film" title="Video" allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe><div class="karte" id="karte"><button class="kja" id="kja" type="button" aria-label="Ja – ich häng fest. Erklär’s mir!"></button><button class="knein" id="knein" type="button" aria-label="Nein – ich probier’s zuerst selbst."></button></div></div>
     <div id="wahl">
@@ -103,7 +103,7 @@
       '<div class="fehler"><h2>Hier fehlt etwas.</h2><p>Scanne den QR-Code im Buch bitte noch einmal.</p></div>';
     return;
   }
-  if (p.t) document.title = "Erklär’s mir · " + p.t + " – Elektrofit";
+  if (p.t) { document.title = "Erklär’s mir · " + p.t; var th = document.getElementById("thema"); th.textContent = p.t; th.hidden = false; }
   var karte = document.getElementById("karte");
   var imIntro = true;
   // Intro startet von selbst (Browser spielen es ggf. stumm ab – Untertitel sind im Bild).

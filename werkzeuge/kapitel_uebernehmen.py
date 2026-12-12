@@ -25,7 +25,7 @@ GRAFIK_SEITE = """<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=8, user-scalable=yes">
 <meta name="robots" content="noindex">
-<title>{titel} – Elektrofit</title>
+<title>{titel} – Grafik groß</title>
 <style>
   body {{ margin:0; font-family:Inter, system-ui, -apple-system, "Segoe UI", sans-serif; color:#2b2f36; background:#fff; }}
   header {{ background:#0e5d66; color:#fff; padding:12px 16px 10px; }}
@@ -37,7 +37,7 @@ GRAFIK_SEITE = """<!DOCTYPE html>
 </style>
 </head>
 <body>
-<header><div class="k">ELEKTROFIT · GRAFIK GROSS</div><h1>{titel}</h1></header>
+<header><div class="k">GRAFIK GROSS</div><h1>{titel}</h1></header>
 <div class="bild">{svg}</div>
 <p>Mit zwei Fingern kannst du die Grafik vergrößern.</p>
 </body>
