@@ -192,11 +192,15 @@ const BLITZ = [
 function d1(el) {
   mcRun(el, shuffle(BLITZ), { end(el, s, n) {
     el.innerHTML = '';
-    let t = s >= 9 ? ['Training 3', 'Du bist sicher – nimm dir die Vertiefung vor.'] : s >= 6 ? ['Training 2', 'Gute Basis. Training 2 festigt sie.'] : ['Training 1', 'Starte mit Training 1 – Schritt für Schritt.'];
+    const t = s >= 9 ? 'Du bist sicher – nimm dir als Nächstes <b>Training 3</b> zur Vertiefung vor.' : s >= 6 ? 'Gute Basis – <b>Training 2</b> festigt sie.' : 'Starte mit <b>Training 1</b> – Schritt für Schritt.';
     if (s >= 8) stamp('blitz');
-    el.append(h(`<div class="card center"><div class="big">${s} / ${n}</div><div style="font-size:15px">${t[1]}</div>
-      <div style="margin-top:12px"><span class="btn gold" style="display:inline-block">Weiter mit ${t[0]} ↗</span></div>
-      ${s >= 8 ? '<div style="margin-top:10px;color:var(--amb);font-weight:700">★ Stempel „Blitzcheck“ erhalten</div>' : ''}</div>`));
+    // 13.12.2026: kein Sprung „Weiter mit Training …“ mehr (führte ins Leere) – zurück zur Übersicht; ins Buch/Training wechselt man selbst zurück
+    const k = h(`<div class="card center"><div class="big">${s} / ${n}</div><div style="font-size:15px">${t}</div>
+      ${s >= 8 ? '<div style="margin-top:10px;color:var(--amb);font-weight:700">★ Stempel „Blitzcheck“ erhalten</div>' : ''}
+      <div style="margin-top:12px"><button class="btn gold zurueck" style="display:inline-block">← Zu den anderen Selbstchecks</button></div>
+      <div style="margin-top:8px;font-size:13px;color:var(--muted)">Zurück ins Buch oder Training: einfach dorthin zurückwechseln – es bleibt geöffnet.</div></div>`);
+    k.querySelector('.zurueck').onclick = () => el.closest('.view').querySelector('.back').click();
+    el.append(k);
     again(el);
   }});
 }
@@ -664,7 +668,7 @@ function d17(el) {
     const plan = [...rot, ...gelb];
     out.innerHTML = '';
     out.append(h(`<div class="card" style="margin-top:12px"><div class="q">Dein Plan</div>${plan.length ? '<ol style="margin:0;padding-left:20px;font-size:14px;line-height:1.6">' + plan.map(([t, r]) => `<li>${r} <span style="color:var(--muted)">– weil: „${t}“</span></li>`).join('') + '</ol>' : '<div>Alles grün – starte mit Training 2 und prüf dich mit dem Blitzcheck.</div>'}
-      ${rot.length >= 3 ? '<div class="fb no" style="margin-top:8px">Viel Rot? Kein Problem: Schau zuerst das Video „Das Ohmsche Gesetz in Kürze ↗“.</div>' : ''}</div>`));
+      ${rot.length >= 3 ? '<div class="fb no" style="margin-top:8px">Viel Rot? Kein Problem: Schau zuerst das Video <a href="https://elektrofit.at/b1/ohm-v2" target="_blank" rel="noopener" style="color:inherit;font-weight:700">„Das Ohmsche Gesetz in Kürze“ ↗</a>.</div>' : ''}</div>`));
   };
 }
 
