@@ -50,15 +50,17 @@ def grafiken(datei):
     h = datei.read_text(encoding="utf-8")
     for m in re.finditer(r'<a href="(?P<href>[^"]+)"(?P<attr>[^>]*data-grafik="1"[^>]*)>(?P<inner><svg.*?</svg>)\s*</a>', h, flags=re.S):
         name = m.group("href").rstrip("/").rsplit("/", 1)[-1]
-        def text(a, b):
-            t = re.sub(r"<svg.*?</svg>", " ", h[max(0, a):b], flags=re.S)
-            return html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", t)))
-        muster = r"(Beispiel OHM (?:T\d-)?\d+|Musterbeispiel) · (.{3,60}?)(?= Worum| Schätz| Gegeben|\s*$|[?!.])"
-        vor = re.findall(muster, text(m.start() - 3000, m.start()))
-        nach = re.findall(muster, text(m.end(), m.end() + 3000))
-        t = (nach[:1] or vor[-1:])
-        titel = (f"{t[0][0]} · {t[0][1].strip()}" if t else
-                 "Musterbeispiel" if "Schritt für Schritt" in text(m.start() - 3000, m.start()) else "Grafik")
+        # Text vor der Grafik ohne SVG/Bilder, Elemente durch „|“ getrennt; der letzte Beispieltitel davor gilt
+        # (seit Layout v2.0 steht die Grafik rechts neben dem Text, also nach dem Titel).
+        vor = re.sub(r"<svg.*?</svg>|<img[^>]*>", " ", h[:m.start()], flags=re.S)
+        vor = html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "|", vor)))
+        vor = re.sub(r"[| ]*\|[| ]*", "|", vor)
+        t = re.findall(r"(Beispiel OHM (?:T\d-)?\d+)\|· ?([^|]{2,60})", vor)
+        mb = vor.rfind("Musterbeispiel")
+        if t and vor.rfind(t[-1][0]) > mb:
+            titel = f"{t[-1][0]} · {t[-1][1].strip()}"
+        else:
+            titel = "Musterbeispiel" if mb >= 0 else "Grafik"
         yield name, titel, m.group("inner")
 
 
