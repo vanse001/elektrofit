@@ -56,11 +56,11 @@ def grafiken(datei):
         vor = html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "|", vor)))
         vor = re.sub(r"[| ]*\|[| ]*", "|", vor)
         t = re.findall(r"(Beispiel OHM (?:T\d-)?\d+)\|· ?([^|]{2,60})", vor)
-        mb = vor.rfind("Musterbeispiel")
+        mb = max(vor.rfind("Musterbeispiel"), vor.rfind("Rechenbeispiel"))
         if t and vor.rfind(t[-1][0]) > mb:
             titel = f"{t[-1][0]} · {t[-1][1].strip()}"
         else:
-            titel = "Musterbeispiel" if mb >= 0 else "Grafik"
+            titel = "Rechenbeispiel" if mb >= 0 else "Grafik"
         yield name, titel, m.group("inner")
 
 
