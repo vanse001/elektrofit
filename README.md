@@ -12,7 +12,7 @@ wird nur die Liste geändert – der gedruckte QR-Code bleibt gültig.
 | `seite/` | Startseite und Fehlerseite |
 | `werkzeuge/baue_seite.py` | baut aus `seite/` und `links.csv` die Website (`_site/`) und prüft das Schema |
 | `seite/selbstcheck/b<Buch>/<Kürzel>/` | digitale Selbstchecks je Thema (statisch, laufen nur im Browser) |
-| `seite/dateien/b<Buch>/<Kürzel>/` | Trainings als PDF |
+| `seite/dateien/b<Buch>/<Kürzel>/` | alle Trainings eines Themas in einem PDF (`OHM_Training_1-4.pdf`, Kurzadresse `b1/ohm-t`) |
 | `seite/loesungen/b<Buch>/<Kürzel>/` | Lösungsdokument (Kapitel und Trainings, Sprungmarken `#buch`, `#t1-2-3-3` …) |
 | `seite/grafik/b<Buch>/<Kürzel>/<Nr>/` | „Grafik antippen → groß“, aus dem fertigen Kapitel-HTML geschnitten |
 | `seite/bald/` | Platzhalter „Kommt bald“ für Ziele, die es noch nicht gibt (z. B. „Mehr dazu“) |

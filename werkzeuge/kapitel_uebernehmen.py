@@ -1,10 +1,10 @@
 """Übernimmt die Online-Teile eines Kapitels aus dem Vault in die Website.
 
 Aufruf: python werkzeuge/kapitel_uebernehmen.py <Ordner Musterkapitel> <Version> <Buch> <Themenkürzel>
-Beispiel: python werkzeuge/kapitel_uebernehmen.py ".../Musterkapitel_Ohmsches_Gesetz" 1.55 b1 ohm
+Beispiel: python werkzeuge/kapitel_uebernehmen.py ".../Musterkapitel_Ohmsches_Gesetz" 2.3 b1 ohm
 
 Legt an bzw. ersetzt:
-- seite/dateien/<Buch>/<Kürzel>/Training_<n>.pdf      (Ziel von <Kürzel>-t<n>)
+- seite/dateien/<Buch>/<Kürzel>/OHM_Training_1-4.pdf      (Ziel von <Kürzel>-t: alle Trainings in einem PDF, seit v2.3)
 - seite/loesungen/<Buch>/<Kürzel>/index.html          (Ziel von <Kürzel>-l1, Sprungmarken #buch, #t1-2-3-3 …)
 - seite/grafik/<Buch>/<Kürzel>/<Name>/index.html      (Ziel von <Kürzel>-g<n> bzw. -t<n>-g<n>: Grafik groß, zoombar)
 Die Grafiken werden aus dem fertigen Buch- bzw. Trainings-HTML geschnitten (Links mit data-grafik="1"),
@@ -68,11 +68,10 @@ def main(ordner, version, buch, kuerzel):
     ordner = Path(ordner)
     ziel_dateien = SEITE / "dateien" / buch / kuerzel
     ziel_dateien.mkdir(parents=True, exist_ok=True)
-    for t in (1, 2, 3, 4):
-        quelle = ordner / "Trainings" / f"Training_{t}_v{version}.pdf"
-        if quelle.exists():
-            shutil.copy(quelle, ziel_dateien / f"Training_{t}.pdf")
-            print("Training", t, "->", ziel_dateien / f"Training_{t}.pdf")
+    tr = next((ordner / "Trainings").glob(f"{kuerzel.upper()}_Training_1-*_v{version}.pdf"))
+    ziel_tr = ziel_dateien / tr.name.replace(f"_v{version}", "")
+    shutil.copy(tr, ziel_tr)
+    print("Trainings ->", ziel_tr)
 
     loes = next((ordner / "Loesungen").glob(f"Loesungen_*_v{version}.html"))
     ziel_loes = SEITE / "loesungen" / buch / kuerzel
@@ -83,7 +82,7 @@ def main(ordner, version, buch, kuerzel):
     (ziel_loes / "index.html").write_text(h, encoding="utf-8")
     print("Lösungen ->", ziel_loes)
 
-    quellen = sorted(ordner.glob(f"*_v{version}.html")) + sorted((ordner / "Trainings").glob(f"Training_*_v{version}.html"))
+    quellen = sorted(ordner.glob(f"*_v{version}.html")) + sorted((ordner / "Trainings").glob(f"{kuerzel.upper()}_Training_*_v{version}.html"))
     n = 0
     for q in quellen:
         for name, titel, svg in grafiken(q):
