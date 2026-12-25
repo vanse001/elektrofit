@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Selbstcheck · Physikalische Grundlagen</title>
+<style>
+:root{--ac:#0e5d66;--acl:#eceff2;--amb:#0e5d66;--dark:#2b2f36;--gold:#f4c400;--muted:#4a5465;--rule:#0e5d66;--red:#b3263a;--blue:#2557c7;--green:#0e5d66;--bad:#2b2f36;--ok-bg:#f4c400;--no-bg:#eceff2}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--dark);background:#f3f4f6;font-variant-numeric:tabular-nums}
+.app{max-width:520px;margin:0 auto;min-height:100vh;background:#fff;padding-bottom:40px}
+header{background:var(--dark);color:#fff;padding:16px 18px 14px}
+header .k{font-size:12px;font-weight:800;color:var(--gold);letter-spacing:.02em}
+header h1{font-size:22px;margin:2px 0 2px;line-height:1.15}
+header .s{font-size:12.5px;color:#c9ced6}
+.stamps{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.stamps span{font-size:11px;border:1px solid #475063;border-radius:12px;padding:2px 8px;color:#8b93a3}
+.stamps span.on{border-color:var(--gold);color:var(--gold);font-weight:700}
+.info{font-size:12px;color:var(--muted);padding:12px 18px 4px;line-height:1.45}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px 14px}
+.tile{border:1px solid var(--rule);border-radius:8px;padding:10px 11px 11px;background:#fff;cursor:pointer;text-align:left;font:inherit;color:inherit;display:flex;flex-direction:column;gap:3px;min-height:92px}
+.tile:active{background:var(--acl)}
+.tile .n{font-size:10px;font-weight:800;color:#fff;background:var(--ac);border-radius:3px;padding:1px 6px;align-self:flex-start}
+.tile b{font-size:14px;line-height:1.2}
+.tile small{font-size:11.5px;color:var(--muted);line-height:1.3}
+.tile.neu .n{background:var(--amb)}
+.view{padding:14px 16px;overflow-x:hidden}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.back{border:none;background:var(--acl);color:var(--ac);font-weight:800;border-radius:6px;padding:7px 11px;font:inherit;font-size:13px;cursor:pointer}
+.top h2{font-size:18px;margin:0;line-height:1.2}
+.lead{font-size:13.5px;line-height:1.45;margin:0 0 12px}
+.card{border:1px solid var(--rule);border-radius:8px;padding:14px;margin-bottom:12px;background:#fff}
+.q{font-size:16px;font-weight:700;line-height:1.35;margin-bottom:12px}
+.opts{display:flex;flex-direction:column;gap:8px}
+.btn{border:1.5px solid var(--dark);background:#fff;border-radius:8px;padding:11px 12px;font:inherit;font-size:15px;font-weight:600;text-align:left;cursor:pointer;color:var(--dark)}
+.btn:active{background:var(--acl)}
+.btn.ok{border-color:var(--green);background:var(--ok-bg)}
+.btn.no{border-color:var(--bad);background:var(--no-bg)}
+.btn.dim{opacity:.45}
+.btn.main{background:var(--ac);border-color:var(--ac);color:#fff;text-align:center}
+.btn.gold{background:var(--dark);border-color:var(--dark);color:var(--gold);text-align:center}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row .btn{flex:1;text-align:center}
+.fb{margin-top:10px;font-size:14px;line-height:1.45;border-radius:6px;padding:9px 11px}
+.fb.ok{background:var(--ok-bg);color:var(--dark)}.fb.no{background:var(--no-bg);color:var(--dark);border-left:3px solid var(--dark)}
+.prog{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:6px}
+.bar{height:5px;background:var(--acl);border-radius:3px;overflow:hidden;margin-bottom:12px}.bar i{display:block;height:100%;background:var(--ac)}
+.big{font-size:34px;font-weight:800;text-align:center;margin:6px 0}
+.center{text-align:center}
+input.in{font:inherit;font-size:20px;font-weight:700;border:1.5px solid var(--dark);border-radius:8px;padding:9px 10px;width:150px;text-align:right}
+.unit{font-size:18px;font-weight:700;margin-left:6px}
+.meta{font-size:11px;color:#8a93a3;margin-top:18px;border-top:1px solid #0e5d66;padding-top:8px;line-height:1.4}
+.swipe{border:2px solid var(--dark);border-radius:12px;padding:26px 18px;min-height:150px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:18px;font-weight:700;line-height:1.35;touch-action:pan-y;user-select:none;transition:transform .2s;background:#fff}
+.hint{font-size:12px;color:var(--muted);text-align:center;margin-top:6px}
+.lines{display:flex;flex-direction:column;gap:6px}
+.line{border:1px solid var(--rule);border-radius:6px;padding:9px 11px;font-size:15px;cursor:pointer;background:#fff;text-align:left;font-family:inherit;color:inherit}
+.line .k{font-size:11px;color:var(--muted);display:block}
+.line.ok{border-color:var(--green);background:var(--ok-bg)}.line.no{border-color:var(--bad);background:var(--no-bg)}
+svg.sch,svg.kl{width:100%;height:auto;display:block;margin:4px auto}
+.hit{cursor:pointer}.hit.ok circle,.hit.ok rect{stroke:var(--green)!important}.hit.ok{filter:drop-shadow(0 0 4px #f4c400)}.hit.no{filter:drop-shadow(0 0 4px #2b2f36)}
+.tiles2{display:flex;flex-wrap:wrap;gap:8px;min-height:52px;padding:8px;border:1.5px dashed var(--rule);border-radius:8px;margin-bottom:10px;align-items:center}
+.chip{border:1.5px solid var(--dark);border-radius:7px;background:#fff;padding:8px 12px;font:inherit;font-size:17px;font-weight:700;cursor:pointer;color:var(--dark)}
+.chip.it{font-style:italic}.chip.used{opacity:.25}
+.mem{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.mc{aspect-ratio:1.25;border:1.5px solid var(--dark);border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;text-align:center;padding:4px;cursor:pointer;background:var(--dark);color:transparent;user-select:none}
+.mc.up{background:#fff;color:var(--dark)}.mc.done{background:var(--ok-bg);color:var(--green);border-color:var(--green)}
+.flip{border:2px solid var(--dark);border-radius:12px;min-height:170px;display:flex;align-items:center;justify-content:center;text-align:center;padding:18px;font-size:19px;font-weight:700;cursor:pointer;line-height:1.35}
+.flip.back{background:var(--acl);font-size:15px;font-weight:500}
+.persons{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.person{border:1.5px solid var(--rule);border-radius:8px;padding:8px;font-size:13px;line-height:1.35;cursor:pointer;background:#fff;text-align:center;font-family:inherit;color:inherit}
+.person b{display:block;margin-top:2px}.person.ok{border-color:var(--green);background:var(--ok-bg)}.person.no{border-color:var(--bad);background:var(--no-bg)}
+.lock{display:flex;gap:8px;justify-content:center;margin:8px 0}
+.lock input{width:48px;height:58px;font-size:28px;font-weight:800;text-align:center;border:2px solid var(--dark);border-radius:8px}
+.schrank{font-size:56px;text-align:center}
+.amp{display:flex;gap:6px;margin-top:6px}.amp button{flex:1;border:1.5px solid var(--rule);border-radius:6px;padding:7px 4px;font:inherit;font-size:13px;font-weight:700;background:#fff;cursor:pointer}
+.amp button.g.on{background:var(--ac);border-color:var(--ac);color:#fff}.amp button.y.on{background:var(--gold);border-color:var(--gold);color:var(--dark)}.amp button.r.on{background:var(--dark);border-color:var(--dark);color:#fff}
+.grid{display:grid;gap:2px;user-select:none;touch-action:manipulation;margin:6px auto}
+.grid div{aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;border-radius:4px;cursor:pointer}
+.grid div.sel{background:var(--gold)}.grid div.f{background:var(--acl);color:var(--ac)}
+.wl{font-size:13px;line-height:1.8}.wl s{color:var(--green)}
+.gap{display:inline-block;min-width:96px;border-bottom:2px solid var(--dark);text-align:center;font-weight:700;color:var(--ac);padding:0 4px}
+.gap.cur{border-color:var(--gold);background:var(--ok-bg)}
+.lt{font-size:16px;line-height:2.1}
+input[type=range]{width:100%;accent-color:var(--ac)}
+.slv{font-size:28px;font-weight:800;text-align:center;color:var(--red)}
+.order{display:flex;flex-direction:column;gap:6px}
+.wheel{width:260px;height:260px;margin:6px auto;position:relative}
+.wheel svg{transition:transform 3.2s cubic-bezier(.17,.67,.2,1)}
+.wheel .zeiger{position:absolute;left:50%;top:-6px;transform:translateX(-50%);width:0;height:0;border-left:12px solid transparent;border-right:12px solid transparent;border-top:22px solid var(--dark)}
+.duel{position:fixed;inset:0;background:#fff;display:flex;flex-direction:column;z-index:10;max-width:520px;margin:0 auto}
+.duel .half{flex:1;display:flex;flex-direction:column;justify-content:center;padding:14px;gap:8px}
+.duel .half.p1{transform:rotate(180deg);background:var(--acl)}
+.duel .mid{background:var(--dark);color:var(--gold);text-align:center;font-weight:800;padding:6px;font-size:14px;display:flex;justify-content:space-between;align-items:center}
+.duel .q{text-align:center;margin-bottom:4px}
+textarea{width:100%;min-height:90px;font:inherit;font-size:15px;border:1.5px solid var(--dark);border-radius:8px;padding:10px}
+.chk{font-size:14px;line-height:1.7}
+.mm{display:block;margin:0 auto}
+canvas{max-width:100%;border:1px solid var(--rule);border-radius:6px}
+.tag{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:var(--dark);color:var(--gold);border-radius:3px;padding:1px 6px;margin-bottom:6px}
+.tiles{grid-template-columns:1fr} .tile{min-height:0;padding:14px} .tile b{font-size:16px} .tile small{font-size:13px} .card a,.plan a{color:var(--ac);font-weight:700} .plan{margin:0;padding-left:20px;font-size:14px;line-height:1.5} .plan li{margin-bottom:8px} .plan span{display:block;color:var(--muted)}
+</style></head>
+<body><div class="app" id="app"></div>
+<script>
+const APP = document.getElementById('app');
+const h = (s) => { const d = document.createElement('div'); d.innerHTML = s.trim(); return d.firstElementChild; };
+const fmt = (x) => { const r = Math.round(x * 10000) / 10000; return String(r).replace('.', ','); };
+const num = (s) => parseFloat(String(s).replace(/\s/g, '').replace(',', '.'));
+const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const pick = (a) => a[Math.floor(Math.random() * a.length)];
+const store = { get(k, d) { try { const v = localStorage.getItem('phy_' + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+                set(k, v) { try { localStorage.setItem('phy_' + k, JSON.stringify(v)); } catch (e) {} } };
+const MEM = {};   // Ersatz, falls der Browser keinen Speicher erlaubt
+function getS(k, d) { const v = store.get(k, undefined); return v === undefined ? (k in MEM ? MEM[k] : d) : v; }
+function setS(k, v) { MEM[k] = v; store.set(k, v); }
+
+/* ---------- Gerüst ---------- */
+function home() {
+  APP.innerHTML = '';
+  APP.append(h(`<header><div class="k">Physikalische Grundlagen</div><h1>Selbstcheck</h1><div class="s">Kein Konto, keine Anmeldung – nichts wird gesendet.</div></header>`));
+  APP.append(h('<div class="info">Tippe einen Check an. Deine Selbsteinschätzung im Ampel-Check wird nur auf diesem Gerät gespeichert.</div>'));
+  const t = h('<div class="tiles"></div>');
+  Object.entries(GAMES).forEach(([k, g]) => { const b = h(`<button class="tile"><b>${g.name}</b><small>${g.desc}</small></button>`); b.onclick = () => { location.hash = 'd' + k; }; t.append(b); });
+  APP.append(t); window.scrollTo(0, 0);
+}
+let CUR = null;
+function open(k) {
+  CUR = k; APP.innerHTML = '';
+  const v = h(`<div class="view"><div class="top"><button class="back">← Übersicht</button><h2>${GAMES[k].name}</h2></div><div class="body"></div></div>`);
+  v.querySelector('.back').onclick = () => { history.replaceState(null, '', location.pathname + location.search); home(); };
+  APP.append(v); window.scrollTo(0, 0); GAMES[k].run(v.querySelector('.body'));
+}
+let TIMERS = [];
+function cleanup() { TIMERS.forEach(clearInterval); TIMERS.forEach(clearTimeout); TIMERS = []; document.querySelectorAll('.duel').forEach(e => e.remove()); }
+
+/* ---------- Auswahl-Fragen (wiederverwendbar) ---------- */
+function mcRun(el, qs, opt = {}) {
+  let k = 0, score = 0;
+  function show() {
+    if (k >= qs.length) return opt.end ? opt.end(el, score, qs.length) : endDefault(el, score, qs.length);
+    const q = qs[k]; el.innerHTML = '';
+    el.append(h(`<div><div class="prog"><span>Frage ${k + 1} von ${qs.length}</span><span>${score} richtig</span></div><div class="bar"><i style="width:${k / qs.length * 100}%"></i></div></div>`));
+    const c = h(`<div class="card">${q.tag ? `<span class="tag">${q.tag}</span>` : ''}<div class="q">${q.q}</div><div class="opts"></div></div>`);
+    const os = c.querySelector('.opts');
+    const order = shuffle(q.o.map((t, i) => [t, i]));
+    order.forEach(([t, i]) => {
+      const b = h(`<button class="btn">${t}</button>`);
+      b.onclick = () => {
+        if (c.dataset.done) return; c.dataset.done = 1;
+        const ok = i === 0; if (ok) score++;
+        os.querySelectorAll('.btn').forEach((x, j) => { const oi = order[j][1]; x.classList.add(oi === 0 ? 'ok' : (x === b ? 'no' : 'dim')); });
+        c.append(h(`<div class="fb ${ok ? 'ok' : 'no'}"><b>${ok ? pick(['Richtig!', 'Stimmt!', 'Genau!']) : 'Nicht ganz.'}</b> ${q.e || ''}</div>`));
+        const w = h(`<button class="btn main" style="margin-top:10px;width:100%">${k + 1 < qs.length ? 'Weiter' : 'Auswertung'}</button>`);
+        w.onclick = () => { k++; show(); }; c.append(w);
+      };
+      os.append(b);
+    });
+    el.append(c);
+  }
+  show();
+}
+function endDefault(el, s, n) {
+  el.innerHTML = '';
+  el.append(h(`<div class="card center"><div class="big">${s} / ${n}</div><div>${s === n ? 'Perfekt!' : s >= n * .7 ? 'Stark – fast alles richtig.' : 'Dranbleiben – probier es gleich noch einmal.'}</div></div>`));
+  again(el);
+}
+function again(el) { const b = h('<button class="btn main" style="width:100%">Noch einmal</button>'); b.onclick = () => open(CUR); el.append(b); }
+
+
+const BLITZ = [{"q": "Ein Kupferatom hat 29 Protonen. Wie viele Elektronen hat es, wenn es neutral ist?", "o": ["29", "28", "58"], "e": "Gleich viele Protonen wie Elektronen: Plus und Minus heben sich auf."}, {"q": "Welche Teilchen transportieren im Kupferkabel die Ladung?", "o": ["freie Elektronen", "Protonen aus dem Kern", "positive Kupferionen"], "e": "Die Atomrümpfe bleiben an ihrem Platz. Nur die freien Elektronen wandern."}, {"q": "Ein Atom gibt ein Elektron ab. Was entsteht?", "o": ["ein positives Ion", "ein negatives Ion", "ein Atom eines anderen Stoffs"], "e": "Jetzt hat es ein Proton mehr als Elektronen. Der Stoff bleibt gleich, denn die Zahl der Protonen ändert sich nicht."}, {"q": "In welcher Einheit gibst du die elektrische Ladung an?", "o": ["Coulomb (C)", "Volt (V)", "Ampere (A)"], "e": "Das Formelzeichen ist <i>Q</i>. 1 C ist genau 1 As."}, {"q": "Warum leitet Kunststoff praktisch nicht?", "o": ["Seine Elektronen sind fest gebunden.", "Er enthält überhaupt keine Elektronen.", "Seine Atome haben keinen Atomkern."], "e": "Auch ein Isolator ist voller Elektronen. Sie können sich nur nicht frei bewegen."}, {"q": "Silizium wird wärmer. Was passiert?", "o": ["Es leitet besser.", "Es leitet schlechter.", "Es ändert sich nichts."], "e": "Die zugeführte Energie löst Elektronen heraus. Damit gibt es mehr freie Ladungsträger."}, {"q": "Was ist ein Kurzschluss?", "o": ["Die Pole sind ohne Verbraucher verbunden.", "Eine Leitung im Stromkreis ist unterbrochen.", "Das Kabel zum Verbraucher ist zu kurz."], "e": "Kein Verbraucher begrenzt den Strom. Er wird gefährlich groß."}, {"q": "Eine 12-V-Batterie, eine Lampe, der Schalter ist offen. Was zeigt ein Voltmeter am Schalter?", "o": ["12 V", "0 V", "6 V"], "e": "Es fließt kein Strom, aber zwischen den Kontakten liegt die volle Spannung: Stromlos heißt nicht spannungsfrei."}, {"q": "Eine Batterie und eine Lampe bilden einen Stromkreis. Wo ist der Strom am größten?", "o": ["Er ist überall gleich groß.", "auf dem Weg zur Lampe", "auf dem Rückweg zur Batterie"], "e": "Die Lampe verbraucht keinen Strom. Sie wandelt elektrische Energie in Licht und Wärme um."}, {"q": "Im Schaltplan steht neben einem Zeichen G1. Was ist das?", "o": ["eine Spannungsquelle", "ein Schalter", "eine Leuchte"], "e": "G steht für die Quelle, Q für den Schalter und E für die Leuchte."}];
+const KURZ = '<a href="https://elektrofit.at/b1/phy-v2" target="_blank" rel="noopener">Physik in Kürze ↗</a>';
+function d1(el) {
+  mcRun(el, shuffle(BLITZ), { end(el, s, n) {
+    el.innerHTML = '';
+    const t = s >= 9 ? 'Du bist sicher. Mach als Nächstes die <b>Testfragen</b> im Buch.' : s >= 6 ? 'Gute Basis. Lies zu den falschen Antworten noch einmal im Buch nach, dann probier die <b>Testfragen</b>.' : `Schau dir zuerst das Video ${KURZ} an und versuch es dann noch einmal.`;
+    el.append(h(`<div class="card center"><div class="big">${s} / ${n}</div><div style="font-size:15px;line-height:1.45">${t}</div></div>`)); again(el);
+  } });
+}
+function binaer(el, items, links, rechts, intro) {
+  let k = 0, s = 0; items = shuffle(items);
+  function show() {
+    if (k >= items.length) return endDefault(el, s, items.length);
+    const [txt, val, erk] = items[k];
+    el.innerHTML = '';
+    el.append(h(`<p class="lead">${intro}</p>`));
+    el.append(h(`<div class="prog"><span>${k + 1} / ${items.length}</span><span>${s} richtig</span></div>`));
+    const card = h(`<div class="swipe"><span>${txt}</span></div>`); el.append(card);
+    el.append(h(`<div class="hint">← wischen: ${links} · wischen →: ${rechts}</div>`));
+    const r = h(`<div class="row" style="margin-top:10px"><button class="btn">← ${links}</button><button class="btn">${rechts} →</button></div>`); el.append(r);
+    const antw = (wahl) => {
+      if (card.dataset.done) return; card.dataset.done = 1;
+      const ok = wahl === val; if (ok) s++;
+      card.style.transform = `translateX(${wahl ? 14 : -14}px) rotate(${wahl ? 2 : -2}deg)`;
+      card.style.borderColor = ok ? 'var(--green)' : 'var(--bad)';
+      el.append(h(`<div class="fb ${ok ? 'ok' : 'no'}"><b>${val ? rechts : links}.</b> ${erk}</div>`));
+      const w = h('<button class="btn main" style="margin-top:10px;width:100%">Weiter</button>'); w.onclick = () => { k++; show(); }; el.append(w);
+    };
+    r.children[0].onclick = () => antw(false); r.children[1].onclick = () => antw(true);
+    let x0 = null;
+    card.addEventListener('pointerdown', e => { x0 = e.clientX; });
+    card.addEventListener('pointermove', e => { if (x0 !== null && !card.dataset.done) card.style.transform = `translateX(${(e.clientX - x0) / 2}px)`; });
+    card.addEventListener('pointerup', e => { if (x0 === null) return; const dx = e.clientX - x0; x0 = null; if (Math.abs(dx) > 70) antw(dx > 0); else if (!card.dataset.done) card.style.transform = ''; });
+  }
+  show();
+}
+const MYTHEN = [["Elektronen rasen mit Lichtgeschwindigkeit durch das Kabel.", false, "Sie wandern sehr langsam. Die Lampe leuchtet trotzdem sofort, weil sich die Elektronen im ganzen Kabel fast gleichzeitig in Bewegung setzen."], ["Ein Isolator enthält keine Elektronen.", false, "Er ist voller Elektronen. Sie sind nur fest an ihre Atome gebunden."], ["Eine dunkle Lampe beweist, dass keine Spannung anliegt.", false, "Vielleicht ist nur der Schalter offen oder die Lampe defekt. Sicherheit gibt dir nur die Prüfung auf Spannungsfreiheit."], ["Eine Batterie erzeugt Elektronen.", false, "Die Elektronen sind schon da. Die Batterie trennt Ladungen, dadurch entsteht eine Spannung."], ["Ein Verbraucher vernichtet Energie.", false, "Energie wird nur umgewandelt, zum Beispiel in Licht, Wärme oder Bewegung."], ["Ein FI-Schutzschalter schützt dich in jedem Fall.", false, "Berührst du L und N gleichzeitig, ohne dass Strom zur Erde fließt, erkennt er die Gefahr nicht."], ["Luft kann Strom leiten.", true, "Normalerweise isoliert sie. Ist die Spannung groß genug, schlägt sie durch: Du siehst einen Funken oder einen Blitz."], ["Drehst du einen Gleichstrommotor mit Dauermagnet von Hand, entsteht eine Spannung.", true, "Er arbeitet dann als Generator: Bewegung und Magnet erzeugen eine Spannung."], ["1 Coulomb ist dasselbe wie 1 Amperesekunde.", true, "Beides sind Einheiten für die elektrische Ladung <i>Q</i>."], ["In einem Akku transportieren Ionen die Ladung durch die Flüssigkeit.", true, "In leitenden Flüssigkeiten sind Ionen die Ladungsträger, in Metallen freie Elektronen."], ["Schon 40 mA können lebensgefährlich sein.", true, "Ab etwa 40 mA ist Herzkammerflimmern möglich, wenn der Strom länger als 2 Sekunden fließt. Mehr Strom ist schon nach kürzerer Zeit gefährlich."], ["Strom kann Wasser in Wasserstoff und Sauerstoff zerlegen.", true, "Das heißt Elektrolyse und ist eine chemische Wirkung des Stroms."]];
+function d4(el) { binaer(el, MYTHEN, 'Mythos', 'Fakt', 'Stimmt das? Wisch die Karte nach rechts (Fakt) oder links (Mythos), oder tippe unten.'); }
+const AMPEL = [["Ich beschreibe, wie ein Atom aufgebaut ist.", "„Das Atom“ im Buch, dann das Video <a href=\"https://elektrofit.at/b1/phy-v3\" target=\"_blank\" rel=\"noopener\">Das Atom ↗</a>"], ["Ich erkläre, warum Kupfer leitet und Kunststoff nicht.", "„Leiter, Halbleiter und Isolatoren“ im Buch, dann das Video <a href=\"https://elektrofit.at/b1/phy-v4\" target=\"_blank\" rel=\"noopener\">Leiter, Halbleiter, Isolatoren ↗</a>"], ["Ich nenne die zwei Bedingungen, damit Strom fließt.", "„Wann fließt Strom?“ im Buch, dann das Video <a href=\"https://elektrofit.at/b1/phy-v5\" target=\"_blank\" rel=\"noopener\">Wann fließt Strom? ↗</a>"], ["Ich vergleiche den Stromkreis mit dem Wasserkreislauf.", "Tabelle „Was entspricht was?“ im Buch, dann <a href=\"https://elektrofit.at/b1/phy-v2\" target=\"_blank\" rel=\"noopener\">Physik in Kürze ↗</a>"], ["Ich erkläre, warum stromlos nicht spannungsfrei heißt.", "Denkfalle zum offenen Schalter im Buch, dann das Video <a href=\"https://elektrofit.at/b1/phy-v6\" target=\"_blank\" rel=\"noopener\">Offener Schalter ↗</a>"], ["Ich erkenne die wichtigsten Schaltzeichen.", "Schaltzeichen im Buch abdecken und benennen, dann das Video <a href=\"https://elektrofit.at/b1/phy-v7\" target=\"_blank\" rel=\"noopener\">Schaltzeichen ↗</a>"], ["Ich nenne Wirkungen des Stroms und Wege, Spannung zu erzeugen.", "Bildtabelle „Strom bewirkt …“ im Buch, dann das Video <a href=\"https://elektrofit.at/b1/phy-v8\" target=\"_blank\" rel=\"noopener\">Stromwirkungen ↗</a>"], ["Ich erkläre, wovon die Gefahr für den Körper abhängt.", "„Wie gefährlich ist Strom für deinen Körper?“ im Buch, dann <a href=\"https://elektrofit.at/b1/phy-m5\" target=\"_blank\" rel=\"noopener\">Warum ist schon wenig Strom gefährlich? ↗</a>"]];
+function d17(el) {
+  const wahl = getS('ampel', {}); const out = h('<div></div>');
+  el.innerHTML = ''; el.append(h('<p class="lead">Wie sicher bist du? Sei ehrlich – danach bekommst du einen Plan.</p>'));
+  AMPEL.forEach(([t], i) => {
+    const c = h(`<div class="card" style="padding:10px 12px;margin-bottom:8px"><div style="font-size:14.5px;font-weight:600">${t}</div><div class="amp"><button data-w="g" class="g">kann ich</button><button data-w="y" class="y">so halb</button><button data-w="r" class="r">noch nicht</button></div></div>`);
+    const bs = c.querySelectorAll('button'), setze = (w) => bs.forEach(b => b.classList.toggle('on', b.dataset.w === w));
+    setze(wahl[i]); bs.forEach(b => b.onclick = () => { wahl[i] = b.dataset.w; setS('ampel', wahl); setze(wahl[i]); out.innerHTML = ''; });
+    el.append(c);
+  });
+  const b = h('<button class="btn main" style="width:100%">Mein Plan</button>'); el.append(b, out);
+  b.onclick = () => {
+    const fehlt = AMPEL.filter((_, i) => !wahl[i]).length, rot = AMPEL.filter((_, i) => wahl[i] === 'r'), plan = [...rot, ...AMPEL.filter((_, i) => wahl[i] === 'y')];
+    out.innerHTML = '';
+    if (fehlt) { out.append(h(`<div class="fb no" style="margin-top:12px">Bewerte zuerst alle Punkte. ${fehlt === 1 ? 'Einer fehlt' : fehlt + ' fehlen'} noch.</div>`)); return; }
+    out.append(h(`<div class="card" style="margin-top:12px"><div class="q">Dein Plan</div>${plan.length ? '<ol class="plan">' + plan.map(([t, r]) => `<li>${r}<span>weil: „${t}“</span></li>`).join('') + '</ol>' : '<div style="font-size:15px;line-height:1.45">Du fühlst dich überall sicher. Prüf das mit dem Blitzcheck und den Testfragen im Buch.</div>'}
+      ${rot.length >= 3 ? `<div class="fb no" style="margin-top:8px">Noch viel offen? Kein Problem: Schau zuerst das Video ${KURZ}.</div>` : ''}</div>`));
+    out.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+}
+const GAMES = { 1: { name: 'Blitzcheck', desc: '10 Fragen mit Erklärung', run: d1 }, 4: { name: 'Mythos oder Fakt?', desc: 'Stimmt das wirklich? 12 Karten zum Wischen', run: d4 }, 17: { name: 'Ampel-Check', desc: 'Kannst du das? Schätz dich ein und hol dir deinen Plan', run: d17 } };
+/* QR-Codes springen direkt ins Spiel: #d1, #d4, #d17 */
+function route() { cleanup(); const m = /^#d(\d+)$/.exec(location.hash); if (m && GAMES[m[1]]) open(m[1]); else home(); }
+window.addEventListener('hashchange', route);
+route();
+</script></body></html>
