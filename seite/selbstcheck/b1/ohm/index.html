@@ -651,22 +651,24 @@ function d17(el) {
     ['Ich erkläre, warum <i>R</i> gleich bleibt, wenn <i>U</i> steigt.', 'Denkfalle im Buch, dann Mythos oder Fakt (D4)'],
     ['Ich erkenne, ob ein Ergebnis plausibel ist.', 'Realistisch oder Quatsch (D13)'],
     ['Ich erkläre das Gesetz mit dem Wasservergleich.', 'Box „Vergleich mit Wasser“ im Buch, dann Erklär’s (D30)']];
-  const wahl = getS('ampel', {});
+  const wahl = getS('ampel', {}), out = h('<div></div>');
   el.innerHTML = ''; el.append(h('<p class="lead">Wie sicher bist du? Sei ehrlich – danach bekommst du einen Plan.</p>'));
   K.forEach(([t], i) => {
     const c = h(`<div class="card" style="padding:10px 12px;margin-bottom:8px"><div style="font-size:14.5px;font-weight:600">${t}</div><div class="amp"><button class="g">kann ich</button><button class="y">so halb</button><button class="r">noch nicht</button></div></div>`);
     const bs = c.querySelectorAll('button');
     const setze = (w) => { bs.forEach(b => b.classList.remove('on')); if (w) c.querySelector('.' + w).classList.add('on'); };
     setze(wahl[i]);
-    bs.forEach(b => b.onclick = () => { wahl[i] = b.className.split(' ')[0]; setS('ampel', wahl); setze(wahl[i]); });
+    bs.forEach(b => b.onclick = () => { wahl[i] = b.className.split(' ')[0]; setS('ampel', wahl); setze(wahl[i]); out.innerHTML = ''; });
     el.append(c);
   });
   const b = h('<button class="btn main" style="width:100%">Mein Plan</button>'); el.append(b);
-  const out = h('<div></div>'); el.append(out);
+  el.append(out);
   b.onclick = () => {
     const rot = K.filter((_, i) => wahl[i] === 'r'), gelb = K.filter((_, i) => wahl[i] === 'y');
     const plan = [...rot, ...gelb];
     out.innerHTML = '';
+    const fehlt = K.filter((_, i) => !wahl[i]).length;   // 26.12.2026: ohne Bewertung kein „Alles grün“
+    if (fehlt) { out.append(h(`<div class="fb no" style="margin-top:12px">Bewerte zuerst alle Punkte. ${fehlt === 1 ? 'Einer fehlt' : fehlt + ' fehlen'} noch.</div>`)); return; }
     out.append(h(`<div class="card" style="margin-top:12px"><div class="q">Dein Plan</div>${plan.length ? '<ol style="margin:0;padding-left:20px;font-size:14px;line-height:1.6">' + plan.map(([t, r]) => `<li>${r} <span style="color:var(--muted)">– weil: „${t}“</span></li>`).join('') + '</ol>' : '<div>Alles grün – starte mit Training 2 und prüf dich mit dem Blitzcheck.</div>'}
       ${rot.length >= 3 ? '<div class="fb no" style="margin-top:8px">Viel Rot? Kein Problem: Schau zuerst das Video <a href="https://elektrofit.at/b1/ohm-v2" target="_blank" rel="noopener" style="color:inherit;font-weight:700">„Das Ohmsche Gesetz in Kürze“ ↗</a>.</div>' : ''}</div>`));
   };
