@@ -13,6 +13,7 @@ wird nur die Liste geändert – der gedruckte QR-Code bleibt gültig.
 | `werkzeuge/baue_seite.py` | baut aus `seite/` und `links.csv` die Website (`_site/`) und prüft das Schema |
 | `seite/selbstcheck/b<Buch>/<Kürzel>/` | digitale Selbstchecks je Thema (statisch, laufen nur im Browser) |
 | `seite/dateien/b<Buch>/<Kürzel>/` | alle Trainings eines Themas in einem PDF (`OHM_Training_1-4.pdf`, Kurzadresse `b1/ohm-t`) |
+| `seite/dateien/b<Buch>/<Kürzel>/<KÜRZEL>_Meine_Notizen.pdf` | Mitschrift „Meine Notizen“ zum Kapitel (Kurzadresse `b1/ohm-n`) |
 | `seite/loesungen/b<Buch>/<Kürzel>/` | Lösungsdokument (Kapitel und Trainings, Sprungmarken `#buch`, `#t1-2-3-3` …) |
 | `seite/grafik/b<Buch>/<Kürzel>/<Nr>/` | „Grafik antippen → groß“, aus dem fertigen Kapitel-HTML geschnitten |
 | `seite/bald/` | Platzhalter „Kommt bald“ für Ziele, die es noch nicht gibt (z. B. „Mehr dazu“) |
@@ -25,7 +26,7 @@ wird nur die Liste geändert – der gedruckte QR-Code bleibt gültig.
 ## Regeln für Kurzadressen
 - Jedes Buch hat einen eigenen Bereich: `b1/…` für Buch 1, `b2/…` für Buch 2 usw.
 - Nur Kleinbuchstaben, Ziffern und Bindestriche.
-- Schema `b<Buch>/<Themenkürzel>-<Art><Nr>`, Arten: **v** Video, **t** Training, **l** Lösung, **q** Selbstcheck, **g** Grafik groß, **m** Mehr dazu. Was nur in einem Training vorkommt, bekommt das Training davor (`ohm-t2-m1`).
+- Schema `b<Buch>/<Themenkürzel>-<Art><Nr>`, Arten: **v** Video, **t** Training, **l** Lösung, **q** Selbstcheck, **g** Grafik groß, **m** Mehr dazu, **n** Meine Notizen (eine Mitschrift je Kapitel, ohne Nummer: `ohm-n`). Was nur in einem Training vorkommt, bekommt das Training davor (`ohm-t2-m1`).
 - Eine Sprungmarke an der Kurzadresse (`b1/ohm-l1#t2`) wird an das Ziel weitergegeben, wenn das Ziel selbst keine hat.
 - Samt `https://elektrofit.at/` höchstens 62 Zeichen (QR-Größe B10).
 - Eine Kurzadresse, die einmal gedruckt wurde, wird **nie** gelöscht oder neu vergeben – nur ihr Ziel darf sich ändern.
