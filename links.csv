@@ -11,10 +11,10 @@ b1/ohm-t3-q1,https://elektrofit.at/selbstcheck/b1/ohm/#d3,Selbstcheck Ohmsches G
 b1/ohm-t4-q1,https://elektrofit.at/selbstcheck/b1/ohm/#d6,Selbstcheck Ohmsches Gesetz (Training 4) – D6 Fehlerjagd
 b1/ohm-v1,https://player.mediadelivery.net/play/832727/77ec2774-0cd9-4633-ac8e-a8555ea80e61,Video – Motivationsvideo Ohmsches Gesetz („Starte hier!“) v3 durchgehend
 b1/ohm-v2,https://player.mediadelivery.net/play/832727/03646da2-a245-46aa-9c18-c96586567b3c,Video – In-Kürze-Video Ohmsches Gesetz v6 mit Abspann Nr. 2
-b1/ohm-v3,https://player.mediadelivery.net/play/832727/68dbf604-f3fb-4fbf-8836-6eb6073f8559,Erklär’s mir Versuch 1 v7 mit Figur – Intro 19 mit Countdown fest davor, kurzer Schluss Flugmodus
-b1/ohm-v4,https://player.mediadelivery.net/play/832727/ddeef6c3-bc75-43d9-aa64-f2dadd783e51,Erklär’s mir Versuch 2 v5 mit Figur – Intro 12 mit Countdown fest davor, kurzer Schluss Flugmodus
-b1/ohm-v5,https://player.mediadelivery.net/play/832727/63dbcc43-adfc-43b8-8b8a-49a645c2ed78,Video – Rechenvideo Musterbeispiel Sitzheizung v17 mit Abspann Nr. 3
-b1/ohm-v6,https://player.mediadelivery.net/play/832727/c706edd8-0433-48f5-8b50-cf985ddee1c5,Rechenvideo OHM 3 – Intro 22 mit Countdown fest davor, Abspann Nr. 4
+b1/ohm-v3,https://player.mediadelivery.net/play/832727/f016b8dd-49ec-43c8-9ff3-ab96765d08de,Erklär’s mir Versuch 1 v8 ohne Figur – Intro 19 mit Countdown fest davor, kurzer Schluss Flugmodus
+b1/ohm-v4,https://player.mediadelivery.net/play/832727/0648f05e-a90f-4d68-bae4-a5edcbf13eb3,Erklär’s mir Versuch 2 v6 ohne Figur – Intro 12 mit Countdown fest davor, kurzer Schluss Flugmodus
+b1/ohm-v5,https://player.mediadelivery.net/play/832727/e62b822d-026e-43aa-9466-c743dda86e96,Video – Rechenvideo Rechenbeispiel Sitzheizung v18 mit Stimme und Abspann Nr. 3
+b1/ohm-v6,https://player.mediadelivery.net/play/832727/302828e1-74a8-4550-b345-5a2393f3322e,Rechenvideo OHM 3 v2 mit Stimme – Intro 22 mit Countdown fest davor, Abspann Nr. 4
 b1/ohm-t,https://elektrofit.at/dateien/b1/ohm/OHM_Training_1-4.pdf,Training 1–4 Ohmsches Gesetz (ein PDF)
 b1/ohm-t1,https://elektrofit.at/dateien/b1/ohm/OHM_Training_1-4.pdf#page=1,Training 1 Ohmsches Gesetz – im gemeinsamen Trainings-PDF ab Seite 1
 b1/ohm-t2,https://elektrofit.at/dateien/b1/ohm/OHM_Training_1-4.pdf#page=3,Training 2 Ohmsches Gesetz – im gemeinsamen Trainings-PDF ab Seite 3
@@ -51,11 +51,11 @@ b1/ohm-t4-m3,https://elektrofit.at/mehr/b1/ohm/t4-m3/,Mehr dazu – Denkanstoß
 b1/ohm-t4-m4,https://elektrofit.at/mehr/b1/ohm/t4-m4/,Mehr dazu – Denkanstoß
 b1/phy-v1,https://player.mediadelivery.net/play/832727/5ce04d3d-51f1-416e-b772-814912d029b8,Video – Motivationsvideo Physikalische Grundlagen („Starte hier!“) v1
 b1/phy-v2,https://player.mediadelivery.net/play/832727/7baffe87-227a-4bcf-86b2-131c56bd57ab,Video – In-Kürze-Video Physikalische Grundlagen v2 mit Abspann Nr. 1
-b1/phy-v3,https://player.mediadelivery.net/play/832727/dc257aa0-4a80-4bb6-b150-fe60e6452ae9,Erklär’s mir Das Atom v2 – ohne Intro
-b1/phy-v4,https://player.mediadelivery.net/play/832727/8bbea140-8853-46fe-bec9-b2cd47af7306,Erklär’s mir Leiter – Halbleiter – Isolatoren v2 – ohne Intro
-b1/phy-v5,https://player.mediadelivery.net/play/832727/fcd65627-f647-43ed-95bb-8bb94e95b3dc,Erklär’s mir Wann fließt Strom? v2 – ohne Intro
-b1/phy-v6,https://player.mediadelivery.net/play/832727/469ab7bb-a571-4d39-a3c1-9aff69549a6e,Erklär’s mir Offener Schalter v2 – ohne Intro
-b1/phy-v7,https://player.mediadelivery.net/play/832727/2514b1e7-1873-4523-9144-a998f2946294,Erklär’s mir Vom Bild zum Schaltplan v2 – ohne Intro
+b1/phy-v3,https://player.mediadelivery.net/play/832727/4986cf3c-3618-407d-9401-df11af3dd678,Erklär’s mir Das Atom – ohne Intro, ohne Figur
+b1/phy-v4,https://player.mediadelivery.net/play/832727/ccb59866-6656-4a88-a277-c5bda771573a,Erklär’s mir Leiter – Halbleiter – Isolatoren – ohne Intro, ohne Figur
+b1/phy-v5,https://player.mediadelivery.net/play/832727/033ff010-ece4-40f0-a84e-6f928a5edc97,Erklär’s mir Wann fließt Strom? – ohne Intro, ohne Figur
+b1/phy-v6,https://player.mediadelivery.net/play/832727/b0b8ac76-fcaf-4eb7-b01f-3bedeb297fe6,Erklär’s mir Offener Schalter – ohne Intro, ohne Figur
+b1/phy-v7,https://player.mediadelivery.net/play/832727/bda3d376-072a-40cd-ab36-721f270a116c,Erklär’s mir Vom Bild zum Schaltplan – ohne Intro, ohne Figur
 b1/phy-v8,https://player.mediadelivery.net/play/832727/3d104afb-21a5-4449-8d6f-dc3ec166871d,Erklär’s mir Stromwirkungen und Spannungserzeugung v2 – ohne Intro
 b1/phy-m1,https://elektrofit.at/mehr/b1/phy/m1/,Mehr dazu – Wie sieht ein Atom wirklich aus?
 b1/phy-m2,https://elektrofit.at/mehr/b1/phy/m2/,Mehr dazu – Warum leitet Silizium besser wenn es warm wird?
