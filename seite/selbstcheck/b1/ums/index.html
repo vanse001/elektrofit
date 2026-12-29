@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Selbstcheck · Formeln umstellen</title>
+<style>
+:root{--ac:#0e5d66;--acl:#eceff2;--amb:#0e5d66;--dark:#2b2f36;--gold:#f4c400;--muted:#4a5465;--rule:#0e5d66;--red:#b3263a;--blue:#2557c7;--green:#0e5d66;--bad:#2b2f36;--ok-bg:#f4c400;--no-bg:#eceff2}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--dark);background:#f3f4f6;font-variant-numeric:tabular-nums}
+.app{max-width:520px;margin:0 auto;min-height:100vh;background:#fff;padding-bottom:40px}
+header{background:var(--dark);color:#fff;padding:16px 18px 14px}
+header .k{font-size:12px;font-weight:800;color:var(--gold);letter-spacing:.02em}
+header h1{font-size:22px;margin:2px 0 2px;line-height:1.15}
+header .s{font-size:12.5px;color:#c9ced6}
+.stamps{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.stamps span{font-size:11px;border:1px solid #475063;border-radius:12px;padding:2px 8px;color:#8b93a3}
+.stamps span.on{border-color:var(--gold);color:var(--gold);font-weight:700}
+.info{font-size:12px;color:var(--muted);padding:12px 18px 4px;line-height:1.45}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px 14px}
+.tile{border:1px solid var(--rule);border-radius:8px;padding:10px 11px 11px;background:#fff;cursor:pointer;text-align:left;font:inherit;color:inherit;display:flex;flex-direction:column;gap:3px;min-height:92px}
+.tile:active{background:var(--acl)}
+.tile .n{font-size:10px;font-weight:800;color:#fff;background:var(--ac);border-radius:3px;padding:1px 6px;align-self:flex-start}
+.tile b{font-size:14px;line-height:1.2}
+.tile small{font-size:11.5px;color:var(--muted);line-height:1.3}
+.tile.neu .n{background:var(--amb)}
+.view{padding:14px 16px;overflow-x:hidden}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.back{border:none;background:var(--acl);color:var(--ac);font-weight:800;border-radius:6px;padding:7px 11px;font:inherit;font-size:13px;cursor:pointer}
+.top h2{font-size:18px;margin:0;line-height:1.2}
+.lead{font-size:13.5px;line-height:1.45;margin:0 0 12px}
+.card{border:1px solid var(--rule);border-radius:8px;padding:14px;margin-bottom:12px;background:#fff}
+.q{font-size:16px;font-weight:700;line-height:1.35;margin-bottom:12px}
+.opts{display:flex;flex-direction:column;gap:8px}
+.btn{border:1.5px solid var(--dark);background:#fff;border-radius:8px;padding:11px 12px;font:inherit;font-size:15px;font-weight:600;text-align:left;cursor:pointer;color:var(--dark)}
+.btn:active{background:var(--acl)}
+.btn.ok{border-color:var(--green);background:var(--ok-bg)}
+.btn.no{border-color:var(--bad);background:var(--no-bg)}
+.btn.dim{opacity:.45}
+.btn.main{background:var(--ac);border-color:var(--ac);color:#fff;text-align:center}
+.btn.gold{background:var(--dark);border-color:var(--dark);color:var(--gold);text-align:center}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row .btn{flex:1;text-align:center}
+.fb{margin-top:10px;font-size:14px;line-height:1.45;border-radius:6px;padding:9px 11px}
+.fb.ok{background:var(--ok-bg);color:var(--dark)}.fb.no{background:var(--no-bg);color:var(--dark);border-left:3px solid var(--dark)}
+.prog{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:6px}
+.bar{height:5px;background:var(--acl);border-radius:3px;overflow:hidden;margin-bottom:12px}.bar i{display:block;height:100%;background:var(--ac)}
+.big{font-size:34px;font-weight:800;text-align:center;margin:6px 0}
+.center{text-align:center}
+input.in{font:inherit;font-size:20px;font-weight:700;border:1.5px solid var(--dark);border-radius:8px;padding:9px 10px;width:150px;text-align:right}
+.unit{font-size:18px;font-weight:700;margin-left:6px}
+.meta{font-size:11px;color:#8a93a3;margin-top:18px;border-top:1px solid #0e5d66;padding-top:8px;line-height:1.4}
+.swipe{border:2px solid var(--dark);border-radius:12px;padding:26px 18px;min-height:150px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:18px;font-weight:700;line-height:1.35;touch-action:pan-y;user-select:none;transition:transform .2s;background:#fff}
+.hint{font-size:12px;color:var(--muted);text-align:center;margin-top:6px}
+.lines{display:flex;flex-direction:column;gap:6px}
+.line{border:1px solid var(--rule);border-radius:6px;padding:9px 11px;font-size:15px;cursor:pointer;background:#fff;text-align:left;font-family:inherit;color:inherit}
+.line .k{font-size:11px;color:var(--muted);display:block}
+.line.ok{border-color:var(--green);background:var(--ok-bg)}.line.no{border-color:var(--bad);background:var(--no-bg)}
+svg.sch,svg.kl{width:100%;height:auto;display:block;margin:4px auto}
+.hit{cursor:pointer}.hit.ok circle,.hit.ok rect{stroke:var(--green)!important}.hit.ok{filter:drop-shadow(0 0 4px #f4c400)}.hit.no{filter:drop-shadow(0 0 4px #2b2f36)}
+.tiles2{display:flex;flex-wrap:wrap;gap:8px;min-height:52px;padding:8px;border:1.5px dashed var(--rule);border-radius:8px;margin-bottom:10px;align-items:center}
+.chip{border:1.5px solid var(--dark);border-radius:7px;background:#fff;padding:8px 12px;font:inherit;font-size:17px;font-weight:700;cursor:pointer;color:var(--dark)}
+.chip.it{font-style:italic}.chip.used{opacity:.25}
+.mem{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.mc{aspect-ratio:1.25;border:1.5px solid var(--dark);border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;text-align:center;padding:4px;cursor:pointer;background:var(--dark);color:transparent;user-select:none}
+.mc.up{background:#fff;color:var(--dark)}.mc.done{background:var(--ok-bg);color:var(--green);border-color:var(--green)}
+.flip{border:2px solid var(--dark);border-radius:12px;min-height:170px;display:flex;align-items:center;justify-content:center;text-align:center;padding:18px;font-size:19px;font-weight:700;cursor:pointer;line-height:1.35}
+.flip.back{background:var(--acl);font-size:15px;font-weight:500}
+.persons{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.person{border:1.5px solid var(--rule);border-radius:8px;padding:8px;font-size:13px;line-height:1.35;cursor:pointer;background:#fff;text-align:center;font-family:inherit;color:inherit}
+.person b{display:block;margin-top:2px}.person.ok{border-color:var(--green);background:var(--ok-bg)}.person.no{border-color:var(--bad);background:var(--no-bg)}
+.lock{display:flex;gap:8px;justify-content:center;margin:8px 0}
+.lock input{width:48px;height:58px;font-size:28px;font-weight:800;text-align:center;border:2px solid var(--dark);border-radius:8px}
+.schrank{font-size:56px;text-align:center}
+.amp{display:flex;gap:6px;margin-top:6px}.amp button{flex:1;border:1.5px solid var(--rule);border-radius:6px;padding:7px 4px;font:inherit;font-size:13px;font-weight:700;background:#fff;cursor:pointer}
+.amp button.g.on{background:var(--ac);border-color:var(--ac);color:#fff}.amp button.y.on{background:var(--gold);border-color:var(--gold);color:var(--dark)}.amp button.r.on{background:var(--dark);border-color:var(--dark);color:#fff}
+.grid{display:grid;gap:2px;user-select:none;touch-action:manipulation;margin:6px auto}
+.grid div{aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;border-radius:4px;cursor:pointer}
+.grid div.sel{background:var(--gold)}.grid div.f{background:var(--acl);color:var(--ac)}
+.wl{font-size:13px;line-height:1.8}.wl s{color:var(--green)}
+.gap{display:inline-block;min-width:96px;border-bottom:2px solid var(--dark);text-align:center;font-weight:700;color:var(--ac);padding:0 4px}
+.gap.cur{border-color:var(--gold);background:var(--ok-bg)}
+.lt{font-size:16px;line-height:2.1}
+input[type=range]{width:100%;accent-color:var(--ac)}
+.slv{font-size:28px;font-weight:800;text-align:center;color:var(--red)}
+.order{display:flex;flex-direction:column;gap:6px}
+.wheel{width:260px;height:260px;margin:6px auto;position:relative}
+.wheel svg{transition:transform 3.2s cubic-bezier(.17,.67,.2,1)}
+.wheel .zeiger{position:absolute;left:50%;top:-6px;transform:translateX(-50%);width:0;height:0;border-left:12px solid transparent;border-right:12px solid transparent;border-top:22px solid var(--dark)}
+.duel{position:fixed;inset:0;background:#fff;display:flex;flex-direction:column;z-index:10;max-width:520px;margin:0 auto}
+.duel .half{flex:1;display:flex;flex-direction:column;justify-content:center;padding:14px;gap:8px}
+.duel .half.p1{transform:rotate(180deg);background:var(--acl)}
+.duel .mid{background:var(--dark);color:var(--gold);text-align:center;font-weight:800;padding:6px;font-size:14px;display:flex;justify-content:space-between;align-items:center}
+.duel .q{text-align:center;margin-bottom:4px}
+textarea{width:100%;min-height:90px;font:inherit;font-size:15px;border:1.5px solid var(--dark);border-radius:8px;padding:10px}
+.chk{font-size:14px;line-height:1.7}
+.mm{display:block;margin:0 auto}
+canvas{max-width:100%;border:1px solid var(--rule);border-radius:6px}
+.tag{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:var(--dark);color:var(--gold);border-radius:3px;padding:1px 6px;margin-bottom:6px}
+.tiles{grid-template-columns:1fr} .tile{min-height:0;padding:14px} .tile b{font-size:16px} .tile small{font-size:13px} .card a,.plan a{color:var(--ac);font-weight:700} .plan{margin:0;padding-left:20px;font-size:14px;line-height:1.5} .plan li{margin-bottom:8px} .plan span{display:block;color:var(--muted)}
+.gs{background:var(--gold);padding:0 3px;border-radius:3px} .rt{color:#c62f28} sub{font-style:normal;font-size:.68em;line-height:0}
+.heft{border:1px solid var(--rule);border-radius:8px;padding:6px 14px;margin-bottom:12px;font-size:19px;line-height:1.3}
+.hz{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:50px;padding:7px 0} .hz + .hz{border-top:1px solid #dfe3e8} .hz .g{color:#c62f28;white-space:nowrap}
+.hz.fertig{font-weight:700} .steine{display:grid;grid-template-columns:1fr 1fr;gap:8px} .stein{border:1.5px solid var(--dark);border-radius:8px;background:#fff;padding:11px 8px;font:inherit;font-size:18px;color:#c62f28;cursor:pointer;min-height:48px} .stein.weg{visibility:hidden} .stein.no{background:var(--no-bg);border-style:dashed}
+.jz{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;font-size:19px;line-height:1.3;min-height:56px} .jz .g{color:#c62f28;font-size:16px;white-space:nowrap} .line.ok .gs{background:none} button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (max-width:360px){.heft,.jz,.stein{font-size:16.5px}}
+</style></head>
+<body><div class="app" id="app"></div>
+<script>
+const APP = document.getElementById('app');
+const h = (s) => { const d = document.createElement('div'); d.innerHTML = s.trim(); return d.firstElementChild; };
+const fmt = (x) => { const r = Math.round(x * 10000) / 10000; return String(r).replace('.', ','); };
+const num = (s) => parseFloat(String(s).replace(/\s/g, '').replace(',', '.'));
+const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const pick = (a) => a[Math.floor(Math.random() * a.length)];
+const store = { get(k, d) { try { const v = localStorage.getItem('ums_' + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+                set(k, v) { try { localStorage.setItem('ums_' + k, JSON.stringify(v)); } catch (e) {} } };
+const MEM = {};   // Ersatz, falls der Browser keinen Speicher erlaubt
+function getS(k, d) { const v = store.get(k, undefined); return v === undefined ? (k in MEM ? MEM[k] : d) : v; }
+function setS(k, v) { MEM[k] = v; store.set(k, v); }
+
+function home() {
+  APP.innerHTML = '';
+  APP.append(h(`<header><div class="k">Formeln umstellen</div><h1>Selbstcheck</h1><div class="s">Kein Konto, keine Anmeldung – nichts wird gesendet.</div></header>`));
+  APP.append(h('<div class="info">Tippe einen Check an. Deine Selbsteinschätzung im Ampel-Check wird nur auf diesem Gerät gespeichert.</div>'));
+  const t = h('<div class="tiles"></div>');
+  [9, 6, 17].forEach((k) => { const g = GAMES[k]; const b = h(`<button class="tile"><b>${g.name}</b><small>${g.desc}</small></button>`); b.onclick = () => { location.hash = 'd' + k; }; t.append(b); });
+  APP.append(t); window.scrollTo(0, 0);
+}
+let CUR = null;
+function open(k) {
+  CUR = k; APP.innerHTML = '';
+  const v = h(`<div class="view"><div class="top"><button class="back">← Übersicht</button><h2>${GAMES[k].name}</h2></div><div class="body"></div></div>`);
+  v.querySelector('.back').onclick = () => { history.replaceState(null, '', location.pathname + location.search); home(); };
+  APP.append(v); window.scrollTo(0, 0); GAMES[k].run(v.querySelector('.body'));
+}
+let TIMERS = []; function cleanup() { TIMERS.forEach(clearTimeout); TIMERS = []; }
+function endDefault(el, s, n) {
+  el.innerHTML = '';
+  el.append(h(`<div class="card center"><div class="big">${s} / ${n}</div><div>${s === n ? 'Perfekt!' : s >= n * .7 ? 'Stark – fast alles richtig.' : 'Dranbleiben – probier es gleich noch einmal.'}</div></div>`));
+  again(el);
+}
+function again(el) { const b = h('<button class="btn main" style="width:100%">Noch einmal</button>'); b.onclick = () => open(CUR); el.append(b); }
+
+
+const kopf = (k, n, s, was) => h(`<div><div class="prog"><span>Formel ${k + 1} von ${n}</span><span>${s} ${was}</span></div><div class="bar"><i style="width:${k / n * 100}%"></i></div></div>`);
+const weiter = (el, letzte, tu) => { const w = h(`<button class="btn main" style="margin-top:10px;width:100%">${letzte ? 'Auswertung' : 'Weiter'}</button>`); w.onclick = tu; el.append(w); w.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); };
+
+/* ---------- Formel-Puzzle: die Gegenrechnungen in der richtigen Reihenfolge ---------- */
+const PUZZLE = [{"ziel": "<i>t</i>", "start": "<span style=\"white-space:nowrap\"><i>W</i> = <i>P</i> · <span class=\"gs\"><i>t</i></span></span>", "wege": [[[": <i>P</i>", "<span style=\"white-space:nowrap\"><span style=\"display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.15\"><span style=\"border-bottom:1.2px solid #2b2f36;padding:0 3px 1px\"><i>W</i></span><span style=\"padding:1px 3px 0\"><i>P</i></span></span> = <span class=\"gs\"><i>t</i></span></span>"]]], "falsch": {"· <i>P</i>": "<i>P</i> ist schon mit mal verbunden. Die Gegenrechnung zu mal ist geteilt.", "− <i>P</i>": "Zwischen <i>P</i> und <i>t</i> steht ein Mal, kein Plus."}, "steine": [": <i>P</i>", "· <i>P</i>", "− <i>P</i>"]}, {"ziel": "<i>d</i><sub>i</sub>", "start": "<span style=\"white-space:nowrap\"><i>d</i><sub>m</sub> = <span style=\"display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.15\"><span style=\"border-bottom:1.2px solid #2b2f36;padding:0 3px 1px\"><span class=\"gs\"><i>d</i><sub>i</sub></span> + <i>d</i><sub>a</sub></span><span style=\"padding:1px 3px 0\">2</span></span></span>", "wege": [[["· 2", "<span style=\"white-space:nowrap\">2 · <i>d</i><sub>m</sub> = <span class=\"gs\"><i>d</i><sub>i</sub></span> + <i>d</i><sub>a</sub></span>"], ["− <i>d</i><sub>a</sub>", "<span style=\"white-space:nowrap\">2 · <i>d</i><sub>m</sub> − <i>d</i><sub>a</sub> = <span class=\"gs\"><i>d</i><sub>i</sub></span></span>"]]], "falsch": {": 2": "Es wird schon durch 2 geteilt. Die Gegenrechnung ist mal 2.", "+ <i>d</i><sub>a</sub>": "<i>d</i><sub>a</sub> wird addiert. Die Gegenrechnung zu plus ist minus."}, "steine": ["· 2", "− <i>d</i><sub>a</sub>", ": 2", "+ <i>d</i><sub>a</sub>"]}, {"ziel": "<i>a</i>", "start": "<span style=\"white-space:nowrap\"><i>v</i> = <i>v</i><sub>0</sub> + <span class=\"gs\"><i>a</i></span> · <i>t</i></span>", "wege": [[["− <i>v</i><sub>0</sub>", "<span style=\"white-space:nowrap\"><i>v</i> − <i>v</i><sub>0</sub> = <span class=\"gs\"><i>a</i></span> · <i>t</i></span>"], [": <i>t</i>", "<span style=\"white-space:nowrap\"><span style=\"display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.15\"><span style=\"border-bottom:1.2px solid #2b2f36;padding:0 3px 1px\"><i>v</i> − <i>v</i><sub>0</sub></span><span style=\"padding:1px 3px 0\"><i>t</i></span></span> = <span class=\"gs\"><i>a</i></span></span>"]]], "falsch": {"+ <i>v</i><sub>0</sub>": "<i>v</i><sub>0</sub> wird addiert. Die Gegenrechnung zu plus ist minus.", "· <i>t</i>": "<i>t</i> ist schon mit mal verbunden. Die Gegenrechnung zu mal ist geteilt."}, "steine": ["− <i>v</i><sub>0</sub>", ": <i>t</i>", "+ <i>v</i><sub>0</sub>", "· <i>t</i>"]}, {"ziel": "<i>P</i><sub>zu</sub>", "start": "<span style=\"white-space:nowrap\"><i>η</i> = <span style=\"display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.15\"><span style=\"border-bottom:1.2px solid #2b2f36;padding:0 3px 1px\"><i>P</i><sub>ab</sub></span><span style=\"padding:1px 3px 0\"><span class=\"gs\"><i>P</i><sub>zu</sub></span></span></span></span>", "wege": [[["· <i>P</i><sub>zu</sub>", "<span style=\"white-space:nowrap\"><i>η</i> · <span class=\"gs\"><i>P</i><sub>zu</sub></span> = <i>P</i><sub>ab</sub></span>"], [": <i>η</i>", "<span style=\"white-space:nowrap\"><span class=\"gs\"><i>P</i><sub>zu</sub></span> = <span style=\"display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.15\"><span style=\"border-bottom:1.2px solid #2b2f36;padding:0 3px 1px\"><i>P</i><sub>ab</sub></span><span style=\"padding:1px 3px 0\"><i>η</i></span></span></span>"]]], "falsch": {": <i>P</i><sub>ab</sub>": "Dann steht <i>P</i><sub>zu</sub> noch immer im Nenner. Hol die gesuchte Größe zuerst mit mal aus dem Nenner.", "· <i>η</i>": "<i>η</i> ist noch nicht im Weg: Zuerst muss <i>P</i><sub>zu</sub> aus dem Nenner."}, "steine": ["· <i>P</i><sub>zu</sub>", ": <i>η</i>", ": <i>P</i><sub>ab</sub>", "· <i>η</i>"]}, {"ziel": "<i>ϑ</i><sub>2</sub>", "start": "<span style=\"white-space:nowrap\"><i>Q</i> = <i>m</i> · <i>c</i> · (<span class=\"gs\"><i>ϑ</i><sub>2</sub></span> − <i>ϑ</i><sub>1</sub>)</span>", "wege": [[[": (<i>m</i> · <i>c</i>)", "<span style=\"white-space:nowrap\"><span style=\"display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.15\"><span style=\"border-bottom:1.2px solid #2b2f36;padding:0 3px 1px\"><i>Q</i></span><span style=\"padding:1px 3px 0\"><i>m</i> · <i>c</i></span></span> = <span class=\"gs\"><i>ϑ</i><sub>2</sub></span> − <i>ϑ</i><sub>1</sub></span>"], ["+ <i>ϑ</i><sub>1</sub>", "<span style=\"white-space:nowrap\"><span style=\"display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.15\"><span style=\"border-bottom:1.2px solid #2b2f36;padding:0 3px 1px\"><i>Q</i></span><span style=\"padding:1px 3px 0\"><i>m</i> · <i>c</i></span></span> + <i>ϑ</i><sub>1</sub> = <span class=\"gs\"><i>ϑ</i><sub>2</sub></span></span>"]]], "falsch": {"− <i>ϑ</i><sub>1</sub>": "<i>ϑ</i><sub>1</sub> wird schon abgezogen. Die Gegenrechnung zu minus ist plus.", "· (<i>m</i> · <i>c</i>)": "<i>m</i> · <i>c</i> ist schon mit mal verbunden. Die Gegenrechnung ist geteilt."}, "steine": [": (<i>m</i> · <i>c</i>)", "+ <i>ϑ</i><sub>1</sub>", "− <i>ϑ</i><sub>1</sub>", "· (<i>m</i> · <i>c</i>)"]}, {"ziel": "<i>R</i><sub>i</sub>", "start": "<span style=\"white-space:nowrap\"><i>U</i> = <i>U</i><sub>q</sub> − <i>I</i> · <span class=\"gs\"><i>R</i><sub>i</sub></span></span>", "wege": [[["+ <i>I</i> · <i>R</i><sub>i</sub>", "<span style=\"white-space:nowrap\"><i>U</i> + <i>I</i> · <span class=\"gs\"><i>R</i><sub>i</sub></span> = <i>U</i><sub>q</sub></span>"], ["− <i>U</i>", "<span style=\"white-space:nowrap\"><i>I</i> · <span class=\"gs\"><i>R</i><sub>i</sub></span> = <i>U</i><sub>q</sub> − <i>U</i></span>"], [": <i>I</i>", "<span style=\"white-space:nowrap\"><span class=\"gs\"><i>R</i><sub>i</sub></span> = <span style=\"display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.15\"><span style=\"border-bottom:1.2px solid #2b2f36;padding:0 3px 1px\"><i>U</i><sub>q</sub> − <i>U</i></span><span style=\"padding:1px 3px 0\"><i>I</i></span></span></span>"]], [["− <i>U</i>", "<span style=\"white-space:nowrap\">0 = <i>U</i><sub>q</sub> − <i>I</i> · <span class=\"gs\"><i>R</i><sub>i</sub></span> − <i>U</i></span>"], ["+ <i>I</i> · <i>R</i><sub>i</sub>", "<span style=\"white-space:nowrap\"><i>I</i> · <span class=\"gs\"><i>R</i><sub>i</sub></span> = <i>U</i><sub>q</sub> − <i>U</i></span>"], [": <i>I</i>", "<span style=\"white-space:nowrap\"><span class=\"gs\"><i>R</i><sub>i</sub></span> = <span style=\"display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.15\"><span style=\"border-bottom:1.2px solid #2b2f36;padding:0 3px 1px\"><i>U</i><sub>q</sub> − <i>U</i></span><span style=\"padding:1px 3px 0\"><i>I</i></span></span></span>"]]], "falsch": {"+ <i>U</i><sub>q</sub>": "<i>U</i><sub>q</sub> steht ohne Minus da. Hol zuerst das Glied mit <i>R</i><sub>i</sub> auf die andere Seite, dann ist das Minus weg."}, "steine": ["+ <i>I</i> · <i>R</i><sub>i</sub>", "− <i>U</i>", ": <i>I</i>", "+ <i>U</i><sub>q</sub>"]}, {"ziel": "<i>d</i>", "start": "<span style=\"white-space:nowrap\"><i>A</i> = <span style=\"display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.15\"><span style=\"border-bottom:1.2px solid #2b2f36;padding:0 3px 1px\"><span class=\"gs\"><i>d</i></span>² · π</span><span style=\"padding:1px 3px 0\">4</span></span></span>", "wege": [[["· 4", "<span style=\"white-space:nowrap\">4 · <i>A</i> = <span class=\"gs\"><i>d</i></span>² · π</span>"], [": π", "<span style=\"white-space:nowrap\"><span style=\"display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.15\"><span style=\"border-bottom:1.2px solid #2b2f36;padding:0 3px 1px\">4 · <i>A</i></span><span style=\"padding:1px 3px 0\">π</span></span> = <span class=\"gs\"><i>d</i></span>²</span>"], ["√", "<span style=\"white-space:nowrap\"><span style=\"position:relative;display:inline-block;padding:1px 2px 0 11px;vertical-align:middle\"><svg style=\"position:absolute;left:0;top:0;width:11px;height:100%\" viewBox=\"0 0 11 20\" preserveAspectRatio=\"none\" aria-label=\"Wurzel\"><path d=\"M0.5,12 L2.8,10.6 L6,19 L10.6,0.5 H11\" fill=\"none\" stroke=\"#2b2f36\" stroke-width=\"1.1\" vector-effect=\"non-scaling-stroke\"/></svg><span style=\"position:absolute;left:10.4px;right:0;top:0;border-top:1.1px solid #2b2f36\"></span><span style=\"display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.15\"><span style=\"border-bottom:1.2px solid #2b2f36;padding:0 3px 1px\">4 · <i>A</i></span><span style=\"padding:1px 3px 0\">π</span></span></span> = <span class=\"gs\"><i>d</i></span></span>"]], [[": π", "<span style=\"white-space:nowrap\"><span style=\"display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.15\"><span style=\"border-bottom:1.2px solid #2b2f36;padding:0 3px 1px\"><i>A</i></span><span style=\"padding:1px 3px 0\">π</span></span> = <span style=\"display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.15\"><span style=\"border-bottom:1.2px solid #2b2f36;padding:0 3px 1px\"><span class=\"gs\"><i>d</i></span>²</span><span style=\"padding:1px 3px 0\">4</span></span></span>"], ["· 4", "<span style=\"white-space:nowrap\"><span style=\"display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.15\"><span style=\"border-bottom:1.2px solid #2b2f36;padding:0 3px 1px\">4 · <i>A</i></span><span style=\"padding:1px 3px 0\">π</span></span> = <span class=\"gs\"><i>d</i></span>²</span>"], ["√", "<span style=\"white-space:nowrap\"><span style=\"position:relative;display:inline-block;padding:1px 2px 0 11px;vertical-align:middle\"><svg style=\"position:absolute;left:0;top:0;width:11px;height:100%\" viewBox=\"0 0 11 20\" preserveAspectRatio=\"none\" aria-label=\"Wurzel\"><path d=\"M0.5,12 L2.8,10.6 L6,19 L10.6,0.5 H11\" fill=\"none\" stroke=\"#2b2f36\" stroke-width=\"1.1\" vector-effect=\"non-scaling-stroke\"/></svg><span style=\"position:absolute;left:10.4px;right:0;top:0;border-top:1.1px solid #2b2f36\"></span><span style=\"display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.15\"><span style=\"border-bottom:1.2px solid #2b2f36;padding:0 3px 1px\">4 · <i>A</i></span><span style=\"padding:1px 3px 0\">π</span></span></span> = <span class=\"gs\"><i>d</i></span></span>"]]], "falsch": {": 4": "Es wird schon durch 4 geteilt. Die Gegenrechnung ist mal 4.", "( )²": "<i>d</i> steht schon im Quadrat. Die Gegenrechnung ist die Wurzel."}, "steine": ["· 4", ": π", "√", ": 4", "( )²"]}, {"ziel": "<i>X</i><sub>C</sub>", "start": "<span style=\"white-space:nowrap\"><i>Z</i> = <span style=\"position:relative;display:inline-block;padding:1px 2px 0 11px;vertical-align:middle\"><svg style=\"position:absolute;left:0;top:0;width:11px;height:100%\" viewBox=\"0 0 11 20\" preserveAspectRatio=\"none\" aria-label=\"Wurzel\"><path d=\"M0.5,12 L2.8,10.6 L6,19 L10.6,0.5 H11\" fill=\"none\" stroke=\"#2b2f36\" stroke-width=\"1.1\" vector-effect=\"non-scaling-stroke\"/></svg><span style=\"position:absolute;left:10.4px;right:0;top:0;border-top:1.1px solid #2b2f36\"></span><i>R</i>² + <span class=\"gs\"><i>X</i><sub>C</sub></span>²</span></span>", "wege": [[["( )²", "<span style=\"white-space:nowrap\"><i>Z</i>² = <i>R</i>² + <span class=\"gs\"><i>X</i><sub>C</sub></span>²</span>"], ["− <i>R</i>²", "<span style=\"white-space:nowrap\"><i>Z</i>² − <i>R</i>² = <span class=\"gs\"><i>X</i><sub>C</sub></span>²</span>"], ["√", "<span style=\"white-space:nowrap\"><span style=\"position:relative;display:inline-block;padding:1px 2px 0 11px;vertical-align:middle\"><svg style=\"position:absolute;left:0;top:0;width:11px;height:100%\" viewBox=\"0 0 11 20\" preserveAspectRatio=\"none\" aria-label=\"Wurzel\"><path d=\"M0.5,12 L2.8,10.6 L6,19 L10.6,0.5 H11\" fill=\"none\" stroke=\"#2b2f36\" stroke-width=\"1.1\" vector-effect=\"non-scaling-stroke\"/></svg><span style=\"position:absolute;left:10.4px;right:0;top:0;border-top:1.1px solid #2b2f36\"></span><i>Z</i>² − <i>R</i>²</span> = <span class=\"gs\"><i>X</i><sub>C</sub></span></span>"]]], "falsch": {"− <i>R</i>": "Unter der Wurzel steht <i>R</i>², nicht <i>R</i>.", "+ <i>R</i>²": "<i>R</i>² wird addiert. Die Gegenrechnung zu plus ist minus."}, "steine": ["( )²", "− <i>R</i>²", "√", "− <i>R</i>", "+ <i>R</i>²"]}];
+function d9(el) {
+  let k = 0, s = 0;
+  function show() {
+    if (k >= PUZZLE.length) {
+      el.innerHTML = '';
+      const t = s >= 7 ? 'Du hast das Schema im Griff. Probier jetzt die <b>Fehlerjagd</b>.' : s >= 5 ? 'Gute Basis. Schau dir bei den anderen noch einmal an, was ganz außen steht.' : 'Lies im Buch noch einmal „Schritt für Schritt umstellen“ und versuch es dann erneut.';
+      el.append(h(`<div class="card center"><div class="big">${s} / ${PUZZLE.length}</div><div style="font-size:15px;line-height:1.45">Formeln ohne Fehlversuch. ${t}</div></div>`)); return again(el);
+    }
+    const p = PUZZLE[k]; let wege = p.wege, i = 0; const n = wege[0].length; let fehl = 0; el.innerHTML = '';
+    el.append(kopf(k, PUZZLE.length, s, 'ohne Fehlversuch'));
+    el.append(h(`<p class="lead">Stelle nach <span class="gs">${p.ziel}</span> um. Tippe an, welche Gegenrechnung als Nächstes kommt.</p>`));
+    const heft = h('<div class="heft" aria-live="polite"></div>'), fb = h('<div></div>'), st = h('<div class="steine"></div>');
+    const zeile = (t, c) => { const z = h(`<div class="hz ${c || ''}"><span>${t}</span><span class="g"></span></div>`); heft.append(z); return z; };
+    let akt = zeile(p.start); el.append(heft, st, fb);
+    shuffle(p.steine).forEach((x) => {
+      const b = h(`<button class="stein">| ${x}</button>`);
+      b.onclick = () => {
+        if (i >= n || b.classList.contains('weg')) return;
+        fb.innerHTML = '';
+        const passt = wege.filter(w => w[i][0] === x);
+        if (passt.length) { wege = passt;
+          akt.querySelector('.g').innerHTML = '| ' + x; b.classList.add('weg'); st.querySelectorAll('.no').forEach(q => q.classList.remove('no'));
+          akt = zeile(wege[0][i][1], i + 1 === n ? 'fertig' : ''); i++;
+          if (i === n) { if (!fehl) s++; st.remove(); fb.append(h(`<div class="fb ok"><b>${fehl ? 'Geschafft!' : 'Ohne Fehlversuch!'}</b> Die gesuchte Größe steht allein.</div>`)); weiter(fb, k + 1 === PUZZLE.length, () => { k++; show(); window.scrollTo(0, 0); }); }
+        } else {
+          fehl++; b.classList.add('no');
+          const spaeter = wege[0].some(([y], j) => j > i && y === x);
+          fb.append(h(`<div class="fb no"><b>Noch nicht.</b> ${spaeter ? 'Dieser Schritt kommt erst später. Schau, was jetzt ganz außen steht.' : (p.falsch[x] || 'Schau, was ganz außen steht.')}</div>`));
+        }
+      };
+      st.append(b);
+    });
+  }
+  show();
+}
+
+/* ---------- Fehlerjagd ---------- */
+const JAGD = [{"ziel": "<i>I</i>", "z": ["<span style=\"white-space:nowrap\"><i>P</i> = <i>U</i> · <span class=\"gs\"><i>I</i></span></span>", "<span style=\"white-space:nowrap\"><span style=\"display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.15\"><span style=\"border-bottom:1.2px solid #2b2f36;padding:0 3px 1px\"><i>P</i></span><span style=\"padding:1px 3px 0\"><i>U</i></span></span> = <span class=\"gs\"><i>I</i></span></span>", "<span style=\"white-space:nowrap\"><span class=\"gs\"><i>I</i></span> = <span style=\"display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.15\"><span style=\"border-bottom:1.2px solid #2b2f36;padding:0 3px 1px\"><i>U</i></span><span style=\"padding:1px 3px 0\"><i>P</i></span></span></span>"], "g": ["| : <i>U</i>", "| Seiten vertauschen", ""], "f": 2, "e": "Beim Vertauschen der Seiten bleibt der Bruch, wie er ist. Richtig: <span style=\"white-space:nowrap\"><i>I</i> = <span style=\"display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.15\"><span style=\"border-bottom:1.2px solid #2b2f36;padding:0 3px 1px\"><i>P</i></span><span style=\"padding:1px 3px 0\"><i>U</i></span></span></span>."}, {"ziel": "<i>P</i><sub>ab</sub>", "z": ["<span style=\"white-space:nowrap\"><i>P</i><sub>V</sub> = <i>P</i><sub>zu</sub> − <span class=\"gs\"><i>P</i><sub>ab</sub></span></span>", "<span style=\"white-space:nowrap\"><i>P</i><sub>V</sub> + <span class=\"gs\"><i>P</i><sub>ab</sub></span> = <i>P</i><sub>zu</sub></span>", "<span style=\"white-space:nowrap\"><span class=\"gs\"><i>P</i><sub>ab</sub></span> = <i>P</i><sub>zu</sub> + <i>P</i><sub>V</sub></span>"], "g": ["| + <i>P</i><sub>ab</sub>", "| − <i>P</i><sub>V</sub>", ""], "f": 2, "e": "Die Gegenrechnung ist minus, also muss auch rechts minus stehen. Richtig: <span style=\"white-space:nowrap\"><i>P</i><sub>ab</sub> = <i>P</i><sub>zu</sub> − <i>P</i><sub>V</sub></span>."}, {"ziel": "<i style=\"font-feature-settings:&quot;cv05&quot;\">l</i>", "z": ["<span style=\"white-space:nowrap\"><i>u</i> = 2 · (<span class=\"gs\"><i style=\"font-feature-settings:&quot;cv05&quot;\">l</i></span> + <i>b</i>)</span>", "<span style=\"white-space:nowrap\"><span style=\"display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.15\"><span style=\"border-bottom:1.2px solid #2b2f36;padding:0 3px 1px\"><i>u</i></span><span style=\"padding:1px 3px 0\">2</span></span> = <span class=\"gs\"><i style=\"font-feature-settings:&quot;cv05&quot;\">l</i></span> + <i>b</i></span>", "<span style=\"white-space:nowrap\"><span class=\"gs\"><i style=\"font-feature-settings:&quot;cv05&quot;\">l</i></span> = <span style=\"display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.15\"><span style=\"border-bottom:1.2px solid #2b2f36;padding:0 3px 1px\"><i>u</i></span><span style=\"padding:1px 3px 0\">2</span></span> − <i>b</i></span>"], "g": ["| : 2", "| − <i>b</i>", ""], "f": -1, "e": "Hier stimmt alles: zuerst die 2 vor der Klammer, dann <i>b</i>."}, {"ziel": "<i>t</i>", "z": ["<span style=\"white-space:nowrap\"><i>v</i> = <span style=\"display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.15\"><span style=\"border-bottom:1.2px solid #2b2f36;padding:0 3px 1px\"><i>s</i></span><span style=\"padding:1px 3px 0\"><span class=\"gs\"><i>t</i></span></span></span></span>", "<span style=\"white-space:nowrap\"><i>v</i> · <span class=\"gs\"><i>t</i></span> = <i>s</i></span>", "<span style=\"white-space:nowrap\"><span class=\"gs\"><i>t</i></span> = <i>s</i> − <i>v</i></span>"], "g": ["| · <i>t</i>", "| : <i>v</i>", ""], "f": 2, "e": "Zwischen <i>v</i> und <i>t</i> steht ein Mal. Weg geht es nur mit geteilt, nicht mit minus. Richtig: <span style=\"white-space:nowrap\"><i>t</i> = <span style=\"display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.15\"><span style=\"border-bottom:1.2px solid #2b2f36;padding:0 3px 1px\"><i>s</i></span><span style=\"padding:1px 3px 0\"><i>v</i></span></span></span>."}, {"ziel": "<i>R</i><sub>i</sub>", "z": ["<span style=\"white-space:nowrap\"><i>U</i> = <i>I</i> · (<span class=\"gs\"><i>R</i><sub>i</sub></span> + <i>R</i><sub>a</sub>)</span>", "<span style=\"white-space:nowrap\"><i>U</i> − <i>R</i><sub>a</sub> = <i>I</i> · <span class=\"gs\"><i>R</i><sub>i</sub></span></span>", "<span style=\"white-space:nowrap\"><span class=\"gs\"><i>R</i><sub>i</sub></span> = <span style=\"display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.15\"><span style=\"border-bottom:1.2px solid #2b2f36;padding:0 3px 1px\"><i>U</i> − <i>R</i><sub>a</sub></span><span style=\"padding:1px 3px 0\"><i>I</i></span></span></span>"], "g": ["| − <i>R</i><sub>a</sub>", "| : <i>I</i>", ""], "f": 1, "e": "<i>R</i><sub>a</sub> steht in der Klammer. Ganz außen steht <i>I</i>, das muss zuerst weg. Richtig: <span style=\"white-space:nowrap\"><i>R</i><sub>i</sub> = <span style=\"display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.15\"><span style=\"border-bottom:1.2px solid #2b2f36;padding:0 3px 1px\"><i>U</i></span><span style=\"padding:1px 3px 0\"><i>I</i></span></span> − <i>R</i><sub>a</sub></span>."}, {"ziel": "<i>c</i>", "z": ["<span style=\"white-space:nowrap\"><i>a</i> = <span style=\"display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.15\"><span style=\"border-bottom:1.2px solid #2b2f36;padding:0 3px 1px\"><i>b</i> + <span class=\"gs\"><i>c</i></span></span><span style=\"padding:1px 3px 0\">2</span></span></span>", "<span style=\"white-space:nowrap\">2 · <i>a</i> = <i>b</i> + <span class=\"gs\"><i>c</i></span></span>", "<span style=\"white-space:nowrap\"><span class=\"gs\"><i>c</i></span> = 2 · <i>a</i> − <i>b</i></span>"], "g": ["| · 2", "| − <i>b</i>", ""], "f": -1, "e": "Hier stimmt alles: Mal 2 nimmt den ganzen Bruch weg, danach stört nur noch der Summand."}, {"ziel": "<i>I</i>", "z": ["<span style=\"white-space:nowrap\"><i>P</i> = <span class=\"gs\"><i>I</i></span>² · <i>R</i></span>", "<span style=\"white-space:nowrap\"><span style=\"display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.15\"><span style=\"border-bottom:1.2px solid #2b2f36;padding:0 3px 1px\"><i>P</i></span><span style=\"padding:1px 3px 0\"><i>R</i></span></span> = <span class=\"gs\"><i>I</i></span>²</span>", "<span style=\"white-space:nowrap\"><span class=\"gs\"><i>I</i></span> = <span style=\"display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.15\"><span style=\"border-bottom:1.2px solid #2b2f36;padding:0 3px 1px\"><span style=\"position:relative;display:inline-block;padding:1px 2px 0 11px;vertical-align:middle\"><svg style=\"position:absolute;left:0;top:0;width:11px;height:100%\" viewBox=\"0 0 11 20\" preserveAspectRatio=\"none\" aria-label=\"Wurzel\"><path d=\"M0.5,12 L2.8,10.6 L6,19 L10.6,0.5 H11\" fill=\"none\" stroke=\"#2b2f36\" stroke-width=\"1.1\" vector-effect=\"non-scaling-stroke\"/></svg><span style=\"position:absolute;left:10.4px;right:0;top:0;border-top:1.1px solid #2b2f36\"></span><i>P</i></span></span><span style=\"padding:1px 3px 0\"><i>R</i></span></span></span>"], "g": ["| : <i>R</i>", "| √", ""], "f": 2, "e": "Die Wurzel gehört über die ganze Seite, also über den ganzen Bruch. Richtig: <span style=\"white-space:nowrap\"><i>I</i> = <span style=\"position:relative;display:inline-block;padding:1px 2px 0 11px;vertical-align:middle\"><svg style=\"position:absolute;left:0;top:0;width:11px;height:100%\" viewBox=\"0 0 11 20\" preserveAspectRatio=\"none\" aria-label=\"Wurzel\"><path d=\"M0.5,12 L2.8,10.6 L6,19 L10.6,0.5 H11\" fill=\"none\" stroke=\"#2b2f36\" stroke-width=\"1.1\" vector-effect=\"non-scaling-stroke\"/></svg><span style=\"position:absolute;left:10.4px;right:0;top:0;border-top:1.1px solid #2b2f36\"></span><span style=\"display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.15\"><span style=\"border-bottom:1.2px solid #2b2f36;padding:0 3px 1px\"><i>P</i></span><span style=\"padding:1px 3px 0\"><i>R</i></span></span></span></span>."}, {"ziel": "<i>a</i>", "z": ["<span style=\"white-space:nowrap\"><i>c</i>² = <span class=\"gs\"><i>a</i></span>² + <i>b</i>²</span>", "<span style=\"white-space:nowrap\"><i>c</i>² − <i>b</i>² = <span class=\"gs\"><i>a</i></span>²</span>", "<span style=\"white-space:nowrap\"><span class=\"gs\"><i>a</i></span> = <i>c</i> − <i>b</i></span>"], "g": ["| − <i>b</i>²", "| √", ""], "f": 2, "e": "Aus einer Differenz darfst du die Wurzel nicht einzeln ziehen. Probe: 5² − 3² = 16, Wurzel 4. Aber 5 − 3 = 2. Richtig: <span style=\"white-space:nowrap\"><i>a</i> = <span style=\"position:relative;display:inline-block;padding:1px 2px 0 11px;vertical-align:middle\"><svg style=\"position:absolute;left:0;top:0;width:11px;height:100%\" viewBox=\"0 0 11 20\" preserveAspectRatio=\"none\" aria-label=\"Wurzel\"><path d=\"M0.5,12 L2.8,10.6 L6,19 L10.6,0.5 H11\" fill=\"none\" stroke=\"#2b2f36\" stroke-width=\"1.1\" vector-effect=\"non-scaling-stroke\"/></svg><span style=\"position:absolute;left:10.4px;right:0;top:0;border-top:1.1px solid #2b2f36\"></span><i>c</i>² − <i>b</i>²</span></span>."}];
+function d6(el) {
+  let k = 0, s = 0;
+  function show() {
+    if (k >= JAGD.length) {
+      el.innerHTML = '';
+      const t = s >= 7 ? 'Dir macht so schnell niemand etwas vor.' : s >= 5 ? 'Guter Blick. Im Zweifel hilft die Probe mit kleinen Zahlen.' : 'Setz bei jeder Zeile kleine Zahlen ein. Dann siehst du sofort, ob links und rechts noch gleich viel steht.';
+      el.append(h(`<div class="card center"><div class="big">${s} / ${JAGD.length}</div><div style="font-size:15px;line-height:1.45">${t}</div></div>`)); return again(el);
+    }
+    const a = JAGD[k]; el.innerHTML = '';
+    el.append(kopf(k, JAGD.length, s, 'richtig'));
+    el.append(h(`<p class="lead">Gesucht ist <span class="gs">${a.ziel}</span>. Tippe die Zeile an, in der zum ersten Mal etwas nicht stimmt. Achtung: Manche Rechenwege sind richtig.</p>`));
+    const ls = h('<div class="lines"></div>'), gut = h('<button class="btn" style="margin-top:8px;width:100%;text-align:center">Alles richtig</button>');
+    const tipp = (i, b) => {
+      if (ls.dataset.done) return; ls.dataset.done = 1; const ok = i === a.f; if (ok) s++;
+      (a.f < 0 ? gut : ls.children[a.f]).classList.add('ok'); if (!ok) b.classList.add('no');
+      el.append(h(`<div class="fb ${ok ? 'ok' : 'no'}"><b>${ok ? (a.f < 0 ? 'Stimmt!' : 'Gefunden!') : 'Daneben.'}</b> ${a.e}</div>`));
+      weiter(el, k + 1 === JAGD.length, () => { k++; show(); window.scrollTo(0, 0); });
+    };
+    a.z.forEach((t, i) => { const b = h(`<button class="line"><span class="jz"><span>${t}</span><span class="g">${a.g[i]}</span></span></button>`); if (i === 0) { b.disabled = true; b.style.cursor = 'default'; b.style.borderStyle = 'dashed'; } else b.onclick = () => tipp(i, b); ls.append(b); });
+    gut.onclick = () => tipp(-1, gut); el.append(ls, gut);
+  }
+  show();
+}
+
+/* ---------- Ampel-Check ---------- */
+const AMPEL = [["Ich erkläre, warum ich immer auf beiden Seiten dasselbe rechne.", "„Gleichgewicht halten“ im Buch, dann das Video <a href=\"https://elektrofit.at/b1/ums-v2\" target=\"_blank\" rel=\"noopener\">Erklär’s mir ↗</a>"], ["Ich kenne zu jeder Rechnung die Gegenrechnung.", "Tabelle „Grundregel“ im Buch abdecken und aufsagen, dann UMS 1 und 2"], ["Ich stelle um, wenn die gesuchte Größe im Nenner steht.", "UMS 3 und das Formel-Puzzle hier im Selbstcheck"], ["Ich arbeite mich bei Klammern von außen nach innen vor.", "„Schritt für Schritt umstellen“ im Buch, dann UMS 4 und 5 und das Video <a href=\"https://elektrofit.at/b1/ums-v4\" target=\"_blank\" rel=\"noopener\">Schritt für Schritt ↗</a>"], ["Ich stelle Formeln mit Quadrat oder Wurzel um.", "Rechenbeispiel Stahlrohr im Buch mit dem Video <a href=\"https://elektrofit.at/b1/ums-v3\" target=\"_blank\" rel=\"noopener\">Schritt für Schritt ↗</a>, dann UMS 6"], ["Ich prüfe mein Ergebnis mit kleinen Zahlen.", "Die Probe bei Schritt 6 im Buch, dann die Fehlerjagd hier im Selbstcheck"]];
+function d17(el) {
+  const wahl = getS('ampel', {}); const out = h('<div></div>');
+  el.innerHTML = ''; el.append(h('<p class="lead">Wie sicher bist du? Sei ehrlich – danach bekommst du einen Plan.</p>'));
+  AMPEL.forEach(([t], i) => {
+    const c = h(`<div class="card" style="padding:10px 12px;margin-bottom:8px"><div style="font-size:14.5px;font-weight:600">${t}</div><div class="amp"><button data-w="g" class="g">kann ich</button><button data-w="y" class="y">so halb</button><button data-w="r" class="r">noch nicht</button></div></div>`);
+    const bs = c.querySelectorAll('button'), setze = (w) => bs.forEach(b => b.classList.toggle('on', b.dataset.w === w));
+    setze(wahl[i]); bs.forEach(b => b.onclick = () => { wahl[i] = b.dataset.w; setS('ampel', wahl); setze(wahl[i]); out.innerHTML = ''; });
+    el.append(c);
+  });
+  const b = h('<button class="btn main" style="width:100%">Mein Plan</button>'); el.append(b, out);
+  b.onclick = () => {
+    const fehlt = AMPEL.filter((_, i) => !wahl[i]).length, rot = AMPEL.filter((_, i) => wahl[i] === 'r'), plan = [...rot, ...AMPEL.filter((_, i) => wahl[i] === 'y')];
+    out.innerHTML = '';
+    if (fehlt) { out.append(h(`<div class="fb no" style="margin-top:12px">Bewerte zuerst alle Punkte. ${fehlt === 1 ? 'Einer fehlt' : fehlt + ' fehlen'} noch.</div>`)); return; }
+    out.append(h(`<div class="card" style="margin-top:12px"><div class="q">Dein Plan</div>${plan.length ? '<ol class="plan">' + plan.map(([t, r]) => `<li>${r}<span>weil: „${t}“</span></li>`).join('') + '</ol>' : '<div style="font-size:15px;line-height:1.45">Du fühlst dich überall sicher. Prüf das mit dem Formel-Puzzle und der Fehlerjagd.</div>'}</div>`));
+    out.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+}
+const GAMES = { 9: { name: 'Formel-Puzzle', desc: 'Setze die Schritte einer Umstellung zusammen · 8 Formeln', run: d9 }, 6: { name: 'Fehlerjagd', desc: 'Finde den Fehler im Rechenweg · 8 Formeln', run: d6 }, 17: { name: 'Ampel-Check', desc: 'Kannst du das? Schätz dich ein und hol dir deinen Plan', run: d17 } };
+/* QR-Codes springen direkt ins Spiel: #d9, #d6, #d17 */
+function route() { cleanup(); const m = /^#d(\d+)$/.exec(location.hash); if (m && GAMES[m[1]]) open(m[1]); else home(); }
+window.addEventListener('hashchange', route);
+route();
+</script></body></html>
