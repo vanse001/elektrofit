@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Selbstcheck · Rechenregeln</title>
+<style>
+:root{--ac:#0e5d66;--acl:#eceff2;--amb:#0e5d66;--dark:#2b2f36;--gold:#f4c400;--muted:#4a5465;--rule:#0e5d66;--red:#b3263a;--blue:#2557c7;--green:#0e5d66;--bad:#2b2f36;--ok-bg:#f4c400;--no-bg:#eceff2}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--dark);background:#f3f4f6;font-variant-numeric:tabular-nums}
+.app{max-width:520px;margin:0 auto;min-height:100vh;background:#fff;padding-bottom:40px}
+header{background:var(--dark);color:#fff;padding:16px 18px 14px}
+header .k{font-size:12px;font-weight:800;color:var(--gold);letter-spacing:.02em}
+header h1{font-size:22px;margin:2px 0 2px;line-height:1.15}
+header .s{font-size:12.5px;color:#c9ced6}
+.stamps{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.stamps span{font-size:11px;border:1px solid #475063;border-radius:12px;padding:2px 8px;color:#8b93a3}
+.stamps span.on{border-color:var(--gold);color:var(--gold);font-weight:700}
+.info{font-size:12px;color:var(--muted);padding:12px 18px 4px;line-height:1.45}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px 14px}
+.tile{border:1px solid var(--rule);border-radius:8px;padding:10px 11px 11px;background:#fff;cursor:pointer;text-align:left;font:inherit;color:inherit;display:flex;flex-direction:column;gap:3px;min-height:92px}
+.tile:active{background:var(--acl)}
+.tile .n{font-size:10px;font-weight:800;color:#fff;background:var(--ac);border-radius:3px;padding:1px 6px;align-self:flex-start}
+.tile b{font-size:14px;line-height:1.2}
+.tile small{font-size:11.5px;color:var(--muted);line-height:1.3}
+.tile.neu .n{background:var(--amb)}
+.view{padding:14px 16px;overflow-x:hidden}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.back{border:none;background:var(--acl);color:var(--ac);font-weight:800;border-radius:6px;padding:7px 11px;font:inherit;font-size:13px;cursor:pointer}
+.top h2{font-size:18px;margin:0;line-height:1.2}
+.lead{font-size:13.5px;line-height:1.45;margin:0 0 12px}
+.card{border:1px solid var(--rule);border-radius:8px;padding:14px;margin-bottom:12px;background:#fff}
+.q{font-size:16px;font-weight:700;line-height:1.35;margin-bottom:12px}
+.opts{display:flex;flex-direction:column;gap:8px}
+.btn{border:1.5px solid var(--dark);background:#fff;border-radius:8px;padding:11px 12px;font:inherit;font-size:15px;font-weight:600;text-align:left;cursor:pointer;color:var(--dark)}
+.btn:active{background:var(--acl)}
+.btn.ok{border-color:var(--green);background:var(--ok-bg)}
+.btn.no{border-color:var(--bad);background:var(--no-bg)}
+.btn.dim{opacity:.45}
+.btn.main{background:var(--ac);border-color:var(--ac);color:#fff;text-align:center}
+.btn.gold{background:var(--dark);border-color:var(--dark);color:var(--gold);text-align:center}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row .btn{flex:1;text-align:center}
+.fb{margin-top:10px;font-size:14px;line-height:1.45;border-radius:6px;padding:9px 11px}
+.fb.ok{background:var(--ok-bg);color:var(--dark)}.fb.no{background:var(--no-bg);color:var(--dark);border-left:3px solid var(--dark)}
+.prog{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:6px}
+.bar{height:5px;background:var(--acl);border-radius:3px;overflow:hidden;margin-bottom:12px}.bar i{display:block;height:100%;background:var(--ac)}
+.big{font-size:34px;font-weight:800;text-align:center;margin:6px 0}
+.center{text-align:center}
+input.in{font:inherit;font-size:20px;font-weight:700;border:1.5px solid var(--dark);border-radius:8px;padding:9px 10px;width:150px;text-align:right}
+.unit{font-size:18px;font-weight:700;margin-left:6px}
+.meta{font-size:11px;color:#8a93a3;margin-top:18px;border-top:1px solid #0e5d66;padding-top:8px;line-height:1.4}
+.swipe{border:2px solid var(--dark);border-radius:12px;padding:26px 18px;min-height:150px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:18px;font-weight:700;line-height:1.35;touch-action:pan-y;user-select:none;transition:transform .2s;background:#fff}
+.hint{font-size:12px;color:var(--muted);text-align:center;margin-top:6px}
+.lines{display:flex;flex-direction:column;gap:6px}
+.line{border:1px solid var(--rule);border-radius:6px;padding:9px 11px;font-size:15px;cursor:pointer;background:#fff;text-align:left;font-family:inherit;color:inherit}
+.line .k{font-size:11px;color:var(--muted);display:block}
+.line.ok{border-color:var(--green);background:var(--ok-bg)}.line.no{border-color:var(--bad);background:var(--no-bg)}
+svg.sch,svg.kl{width:100%;height:auto;display:block;margin:4px auto}
+.hit{cursor:pointer}.hit.ok circle,.hit.ok rect{stroke:var(--green)!important}.hit.ok{filter:drop-shadow(0 0 4px #f4c400)}.hit.no{filter:drop-shadow(0 0 4px #2b2f36)}
+.tiles2{display:flex;flex-wrap:wrap;gap:8px;min-height:52px;padding:8px;border:1.5px dashed var(--rule);border-radius:8px;margin-bottom:10px;align-items:center}
+.chip{border:1.5px solid var(--dark);border-radius:7px;background:#fff;padding:8px 12px;font:inherit;font-size:17px;font-weight:700;cursor:pointer;color:var(--dark)}
+.chip.it{font-style:italic}.chip.used{opacity:.25}
+.mem{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.mc{aspect-ratio:1.25;border:1.5px solid var(--dark);border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;text-align:center;padding:4px;cursor:pointer;background:var(--dark);color:transparent;user-select:none}
+.mc.up{background:#fff;color:var(--dark)}.mc.done{background:var(--ok-bg);color:var(--green);border-color:var(--green)}
+.flip{border:2px solid var(--dark);border-radius:12px;min-height:170px;display:flex;align-items:center;justify-content:center;text-align:center;padding:18px;font-size:19px;font-weight:700;cursor:pointer;line-height:1.35}
+.flip.back{background:var(--acl);font-size:15px;font-weight:500}
+.persons{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.person{border:1.5px solid var(--rule);border-radius:8px;padding:8px;font-size:13px;line-height:1.35;cursor:pointer;background:#fff;text-align:center;font-family:inherit;color:inherit}
+.person b{display:block;margin-top:2px}.person.ok{border-color:var(--green);background:var(--ok-bg)}.person.no{border-color:var(--bad);background:var(--no-bg)}
+.lock{display:flex;gap:8px;justify-content:center;margin:8px 0}
+.lock input{width:48px;height:58px;font-size:28px;font-weight:800;text-align:center;border:2px solid var(--dark);border-radius:8px}
+.schrank{font-size:56px;text-align:center}
+.amp{display:flex;gap:6px;margin-top:6px}.amp button{flex:1;border:1.5px solid var(--rule);border-radius:6px;padding:7px 4px;font:inherit;font-size:13px;font-weight:700;background:#fff;cursor:pointer}
+.amp button.g.on{background:var(--ac);border-color:var(--ac);color:#fff}.amp button.y.on{background:var(--gold);border-color:var(--gold);color:var(--dark)}.amp button.r.on{background:var(--dark);border-color:var(--dark);color:#fff}
+.grid{display:grid;gap:2px;user-select:none;touch-action:manipulation;margin:6px auto}
+.grid div{aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;border-radius:4px;cursor:pointer}
+.grid div.sel{background:var(--gold)}.grid div.f{background:var(--acl);color:var(--ac)}
+.wl{font-size:13px;line-height:1.8}.wl s{color:var(--green)}
+.gap{display:inline-block;min-width:96px;border-bottom:2px solid var(--dark);text-align:center;font-weight:700;color:var(--ac);padding:0 4px}
+.gap.cur{border-color:var(--gold);background:var(--ok-bg)}
+.lt{font-size:16px;line-height:2.1}
+input[type=range]{width:100%;accent-color:var(--ac)}
+.slv{font-size:28px;font-weight:800;text-align:center;color:var(--red)}
+.order{display:flex;flex-direction:column;gap:6px}
+.wheel{width:260px;height:260px;margin:6px auto;position:relative}
+.wheel svg{transition:transform 3.2s cubic-bezier(.17,.67,.2,1)}
+.wheel .zeiger{position:absolute;left:50%;top:-6px;transform:translateX(-50%);width:0;height:0;border-left:12px solid transparent;border-right:12px solid transparent;border-top:22px solid var(--dark)}
+.duel{position:fixed;inset:0;background:#fff;display:flex;flex-direction:column;z-index:10;max-width:520px;margin:0 auto}
+.duel .half{flex:1;display:flex;flex-direction:column;justify-content:center;padding:14px;gap:8px}
+.duel .half.p1{transform:rotate(180deg);background:var(--acl)}
+.duel .mid{background:var(--dark);color:var(--gold);text-align:center;font-weight:800;padding:6px;font-size:14px;display:flex;justify-content:space-between;align-items:center}
+.duel .q{text-align:center;margin-bottom:4px}
+textarea{width:100%;min-height:90px;font:inherit;font-size:15px;border:1.5px solid var(--dark);border-radius:8px;padding:10px}
+.chk{font-size:14px;line-height:1.7}
+.mm{display:block;margin:0 auto}
+canvas{max-width:100%;border:1px solid var(--rule);border-radius:6px}
+.tag{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:var(--dark);color:var(--gold);border-radius:3px;padding:1px 6px;margin-bottom:6px}
+.tiles{grid-template-columns:1fr} .tile{min-height:0;padding:14px} .tile b{font-size:16px} .tile small{font-size:13px} .card a,.plan a{color:var(--ac);font-weight:700} .plan{margin:0;padding-left:20px;font-size:14px;line-height:1.5} .plan li{margin-bottom:8px} .plan span{display:block;color:var(--muted)}
+.gs{background:var(--gold);padding:0 3px;border-radius:3px} .rt{color:#c62f28} sub{font-style:normal;font-size:.68em;line-height:0}
+.heft{border:1px solid var(--rule);border-radius:8px;padding:6px 14px;margin-bottom:12px;font-size:19px;line-height:1.3}
+.hz{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:50px;padding:7px 0} .hz + .hz{border-top:1px solid #dfe3e8} .hz .g{color:#c62f28;white-space:nowrap}
+.hz.fertig{font-weight:700} .steine{display:grid;grid-template-columns:1fr 1fr;gap:8px} .stein{border:1.5px solid var(--dark);border-radius:8px;background:#fff;padding:11px 8px;font:inherit;font-size:18px;color:#c62f28;cursor:pointer;min-height:48px} .stein.weg{visibility:hidden} .stein.no{background:var(--no-bg);border-style:dashed}
+.jz{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;font-size:19px;line-height:1.3;min-height:56px} .jz .g{color:#c62f28;font-size:16px;white-space:nowrap} .line.ok .gs{background:none} button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (max-width:360px){.heft,.jz,.stein{font-size:16.5px}}
+.wz{display:inline-block;width:1.4em;height:1.05em;vertical-align:-.14em;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 15'%3E%3Cpath d='M0.8,8.6 L3.2,7.4 L6.4,14 L10.6,1 H19.4' fill='none' stroke='%23000' stroke-width='1.35' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 15'%3E%3Cpath d='M0.8,8.6 L3.2,7.4 L6.4,14 L10.6,1 H19.4' fill='none' stroke='%23000' stroke-width='1.35' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat}
+</style></head>
+<body><div class="app" id="app"></div>
+<script>
+const APP = document.getElementById('app');
+const h = (s) => { const d = document.createElement('div'); d.innerHTML = s.trim(); return d.firstElementChild; };
+const fmt = (x) => { const r = Math.round(x * 10000) / 10000; return String(r).replace('.', ','); };
+const num = (s) => parseFloat(String(s).replace(/\s/g, '').replace(',', '.'));
+const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const pick = (a) => a[Math.floor(Math.random() * a.length)];
+const store = { get(k, d) { try { const v = localStorage.getItem('reg_' + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+                set(k, v) { try { localStorage.setItem('reg_' + k, JSON.stringify(v)); } catch (e) {} } };
+const MEM = {};   // Ersatz, falls der Browser keinen Speicher erlaubt
+function getS(k, d) { const v = store.get(k, undefined); return v === undefined ? (k in MEM ? MEM[k] : d) : v; }
+function setS(k, v) { MEM[k] = v; store.set(k, v); }
+
+function home() {
+  APP.innerHTML = '';
+  APP.append(h(`<header><div class="k">Rechenregeln</div><h1>Selbstcheck</h1><div class="s">Kein Konto, keine Anmeldung – nichts wird gesendet.</div></header>`));
+  APP.append(h('<div class="info">Tippe einen Check an. Deine Selbsteinschätzung im Ampel-Check wird nur auf diesem Gerät gespeichert.</div>'));
+  const t = h('<div class="tiles"></div>');
+  [1, 6, 17, 3, 4, 12, 14].forEach((k) => { const g = GAMES[k]; const b = h(`<button class="tile"><b>${g.name}</b><small>${g.desc}</small></button>`); b.onclick = () => { location.hash = 'd' + k; }; t.append(b); });
+  APP.append(t); window.scrollTo(0, 0);
+}
+let CUR = null;
+function open(k) {
+  CUR = k; APP.innerHTML = '';
+  const v = h(`<div class="view"><div class="top"><button class="back">← Übersicht</button><h2>${GAMES[k].name}</h2></div><div class="body"></div></div>`);
+  v.querySelector('.back').onclick = () => { history.replaceState(null, '', location.pathname + location.search); home(); };
+  APP.append(v); window.scrollTo(0, 0); GAMES[k].run(v.querySelector('.body'));
+}
+let TIMERS = []; function cleanup() { TIMERS.forEach(clearTimeout); TIMERS = []; }
+function endDefault(el, s, n) {
+  el.innerHTML = '';
+  el.append(h(`<div class="card center"><div class="big">${s} / ${n}</div><div>${s === n ? 'Perfekt!' : s >= n * .7 ? 'Stark – fast alles richtig.' : 'Dranbleiben – probier es gleich noch einmal.'}</div></div>`));
+  again(el);
+}
+function again(el) { const b = h('<button class="btn main" style="width:100%">Noch einmal</button>'); b.onclick = () => open(CUR); el.append(b); }
+
+
+const kopf = (k, n, s, was) => h(`<div><div class="prog"><span>Aufgabe ${k + 1} von ${n}</span><span>${s} ${was}</span></div><div class="bar"><i style="width:${k / n * 100}%"></i></div></div>`);
+const weiter = (el, letzte, tu) => { const w = h(`<button class="btn main" style="margin-top:10px;width:100%">${letzte ? 'Auswertung' : 'Weiter'}</button>`); w.onclick = tu; el.append(w); w.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); };
+
+/* ---------- Blitzcheck ---------- */
+const FRAGEN = [["Was kommt zuerst dran: 5 + 2 · 4?", ["2 · 4", "5 + 2", "egal"], "Punkt vor Strich: 5 + 8 = 13."], ["<span style=\"white-space:nowrap\">8 − (−3) = …</span>", ["11", "5", "−11"], "Zwei Minus treffen sich, daraus wird plus: 8 + 3."], ["<span style=\"white-space:nowrap\">(−6) · 4 = …</span>", ["−24", "24", "−10"], "Verschiedene Zeichen ergeben minus."], ["<span style=\"white-space:nowrap\">−5 − 3 = …</span>", ["−8", "8", "−2"], "Hier treffen sich keine zwei Zeichen. Denk ans Thermometer: von −5 noch 3 hinunter."], ["<span style=\"white-space:nowrap\">2 · 3² = …</span>", ["18", "36", "12"], "Hoch vor Punkt: 2 · 9 = 18. Die Hochzahl gehört nur zur 3."], ["<span style=\"white-space:nowrap\">−4² = …</span>", ["−16", "16", "−8"], "Ohne Klammer gehört die Hochzahl nur zur 4, das Minus kommt danach."], ["<span style=\"white-space:nowrap\">20 : 5 · 2 = …</span>", ["8", "2", "20"], "Gleicher Rang, also von links nach rechts: 4 · 2 = 8."], ["<i>a</i> − (<i>b</i> − <i>c</i>) = …", ["<i>a</i> − <i>b</i> + <i>c</i>", "<i>a</i> − <i>b</i> − <i>c</i>", "<i>a</i> + <i>b</i> − <i>c</i>"], "Minus vor der Klammer dreht alle Zeichen in der Klammer um."], ["<span style=\"white-space:nowrap\">3 · (<i>x</i> + 5) = …</span>", ["3 · <i>x</i> + 15", "3 · <i>x</i> + 5", "<i>x</i> + 15"], "Der Faktor gilt für jedes Glied in der Klammer."], ["<span style=\"white-space:nowrap\">(2 − 7)² = …</span>", ["25", "−25", "−45"], "Zuerst die Klammer: −5. Dann (−5) · (−5) = 25."]];
+function d1(el) {
+  let k = 0, s = 0; const fr = shuffle(FRAGEN);
+  function show() {
+    el.innerHTML = '';
+    if (k >= fr.length) { el.append(h(`<div class="card center"><div class="big">${s} / ${fr.length}</div><div style="font-size:15px;line-height:1.45">${s >= 9 ? 'Die Regeln sitzen.' : s >= 7 ? 'Gute Basis. Schau dir im Buch die Box an, bei der du unsicher warst.' : 'Lies im Buch noch einmal die drei Boxen und probier es dann erneut.'}</div></div>`)); return again(el); }
+    const [q, o, e] = fr[k]; el.append(kopf(k, fr.length, s, 'richtig'));
+    const c = h(`<div class="card"><div class="q" style="font-size:19px">${q}</div><div class="opts"></div></div>`), os = c.querySelector('.opts'); let fertig = false; el.append(c);
+    shuffle(o.map((t, i) => [t, i])).forEach(([t, i]) => { const b = h(`<button class="btn" data-i="${i}">${t}</button>`); b.onclick = () => { if (fertig) return; fertig = true; const ok = i === 0; if (ok) s++; else b.classList.add('no');
+      os.querySelector('[data-i="0"]').classList.add('ok'); el.append(h(`<div class="fb ${ok ? 'ok' : 'no'}"><b>${ok ? 'Richtig!' : 'Leider nein.'}</b> ${e}</div>`)); weiter(el, k + 1 === fr.length, () => { k++; show(); window.scrollTo(0, 0); }); }; os.append(b); });
+  }
+  show();
+}
+
+/* ---------- Fehlerjagd ---------- */
+const JAGD = [{"ziel": "", "z": ["<span style=\"white-space:nowrap\">3 + 4 · 6</span>", "<span style=\"white-space:nowrap\">= 7 · 6</span>", "<span style=\"white-space:nowrap\">= 42</span>"], "g": ["", "", ""], "f": 1, "e": "Punkt vor Strich: 3 + 24 = 27."}, {"ziel": "", "z": ["<span style=\"white-space:nowrap\">15 − (2 − 8)</span>", "<span style=\"white-space:nowrap\">= 15 − (−6)</span>", "<span style=\"white-space:nowrap\">= 15 + 6</span>", "<span style=\"white-space:nowrap\">= 21</span>"], "g": ["", "", "", ""], "f": -1, "e": "Hier stimmt alles: zuerst die Klammer, dann wird aus minus und minus plus."}, {"ziel": "", "z": ["<span style=\"white-space:nowrap\">2 · (−5)²</span>", "<span style=\"white-space:nowrap\">= 2 · 25</span>", "<span style=\"white-space:nowrap\">= 50</span>"], "g": ["", "", ""], "f": -1, "e": "Hier stimmt alles: (−5) · (−5) = 25, dann mal 2."}, {"ziel": "", "z": ["<span style=\"white-space:nowrap\">12 − 5 + 3</span>", "<span style=\"white-space:nowrap\">= 12 − 8</span>", "<span style=\"white-space:nowrap\">= 4</span>"], "g": ["", "", ""], "f": 1, "e": "Gleicher Rang, also von links nach rechts: 7 + 3 = 10."}, {"ziel": "", "z": ["<span style=\"white-space:nowrap\">7 − 3 · (−2)</span>", "<span style=\"white-space:nowrap\">= 7 − (−6)</span>", "<span style=\"white-space:nowrap\">= 7 − 6</span>", "<span style=\"white-space:nowrap\">= 1</span>"], "g": ["", "", "", ""], "f": 2, "e": "Minus und minus wird plus: 7 + 6 = 13."}, {"ziel": "", "z": ["<span style=\"white-space:nowrap\">8 − (3 + <i>x</i>)</span>", "<span style=\"white-space:nowrap\">= 8 − 3 + <i>x</i></span>", "<span style=\"white-space:nowrap\">= 5 + <i>x</i></span>"], "g": ["", "", ""], "f": 1, "e": "Das Minus dreht beide Zeichen um: 8 − 3 − <i>x</i> = 5 − <i>x</i>."}, {"ziel": "", "z": ["<span style=\"white-space:nowrap\">(1 − 4)² − 10</span>", "<span style=\"white-space:nowrap\">= (−3)² − 10</span>", "<span style=\"white-space:nowrap\">= −9 − 10</span>", "<span style=\"white-space:nowrap\">= −19</span>"], "g": ["", "", "", ""], "f": 2, "e": "(−3)² = (−3) · (−3) = 9. Richtig ist 9 − 10 = −1."}, {"ziel": "", "z": ["<span style=\"white-space:nowrap\">24 : (2 · 3) − 5</span>", "<span style=\"white-space:nowrap\">= 24 : 6 − 5</span>", "<span style=\"white-space:nowrap\">= 4 − 5</span>", "<span style=\"white-space:nowrap\">= −1</span>"], "g": ["", "", "", ""], "f": -1, "e": "Hier stimmt alles, auch das Minus im Ergebnis."}];
+function d6(el) {
+  let k = 0, s = 0;
+  function show() {
+    if (k >= JAGD.length) {
+      el.innerHTML = '';
+      const t = s >= 7 ? 'Dir macht so schnell niemand etwas vor.' : s >= 5 ? 'Guter Blick. Schau bei Vorzeichen immer zweimal hin.' : 'Frag dich bei jeder Zeile: Was war gerade dran, und ist es richtig ausgerechnet?';
+      el.append(h(`<div class="card center"><div class="big">${s} / ${JAGD.length}</div><div style="font-size:15px;line-height:1.45">${t}</div></div>`)); return again(el);
+    }
+    const a = JAGD[k]; el.innerHTML = '';
+    el.append(kopf(k, JAGD.length, s, 'richtig'));
+    el.append(h(`<p class="lead">Tippe die Zeile an, in der zum ersten Mal etwas nicht stimmt. Achtung: Manche Rechenwege sind richtig.</p>`));
+    const ls = h('<div class="lines"></div>'), gut = h('<button class="btn" style="margin-top:8px;width:100%;text-align:center">Alles richtig</button>');
+    const tipp = (i, b) => {
+      if (ls.dataset.done) return; ls.dataset.done = 1; const ok = i === a.f; if (ok) s++;
+      (a.f < 0 ? gut : ls.children[a.f]).classList.add('ok'); if (!ok) b.classList.add('no');
+      el.append(h(`<div class="fb ${ok ? 'ok' : 'no'}"><b>${ok ? (a.f < 0 ? 'Stimmt!' : 'Gefunden!') : 'Daneben.'}</b> ${a.e}</div>`));
+      weiter(el, k + 1 === JAGD.length, () => { k++; show(); window.scrollTo(0, 0); });
+    };
+    a.z.forEach((t, i) => { const b = h(`<button class="line"><span class="jz"><span>${t}</span><span class="g">${a.g[i]}</span></span></button>`); if (i === 0) { b.disabled = true; b.style.cursor = 'default'; b.style.borderStyle = 'dashed'; } else b.onclick = () => tipp(i, b); ls.append(b); });
+    gut.onclick = () => tipp(-1, gut); el.append(ls, gut);
+  }
+  show();
+}
+
+/* ---------- Gegenrechnungs-Sprint: 60 Sekunden ---------- */
+function rechnung() {
+  const z = () => 1 + Math.floor(Math.random() * 9), v = (n) => n < 0 ? '(−' + -n + ')' : '' + n, s = (n) => n < 0 ? '−' + -n : '' + n;
+  const p = () => (Math.random() < .5 ? -1 : 1) * z(), a = p(), b = p(), art = Math.floor(Math.random() * 3); let t, e;
+  if (art === 0) { t = s(a) + ' + ' + v(b); e = a + b; } else if (art === 1) { t = s(a) + ' − ' + v(b); e = a - b; } else { t = v(a) + ' · ' + v(b); e = a * b; }
+  const o = [...new Set([e, -e, a + b, a - b, a * b, -a - b, e + 2, e - 1, e + 1, e - 2])].slice(0, 4);
+  return [t, s(e), shuffle(o.map(s))];
+}
+function d3(el) {
+  el.innerHTML = ''; el.append(h('<p class="lead">Rechne im Kopf und tippe das richtige Ergebnis an. Achte auf die Vorzeichen. Du hast 60 Sekunden, jeder Fehler kostet 2 Sekunden.</p>'));
+  const st = h('<button class="btn main" style="width:100%;text-align:center">Start</button>'); el.append(st, h(`<div class="hint">Deine Bestmarke: ${getS('sprint', 0)}</div>`));
+  st.onclick = () => {
+    let ende = Date.now() + 60000, pkt = 0, alt = ''; el.innerHTML = '';
+    const top = h('<div class="prog"><span>⏱ <b class="tt">60</b> s</span><span><b class="pp">0</b> richtig</span></div>'), c = h('<div class="card center"><div class="big qq" style="min-height:1.3em"></div></div>'), o = h('<div class="steine" style="margin-top:12px"></div>');
+    el.append(top, c, o);
+    const neu = () => { let r; do r = rechnung(); while (r[0] === alt); alt = r[0]; c.querySelector('.qq').innerHTML = r[0]; o.innerHTML = '';
+      r[2].forEach((x) => { const b = h(`<button class="stein">${x}</button>`); b.onclick = () => { if (x === r[1]) { pkt++; top.querySelector('.pp').textContent = pkt; neu(); } else { b.classList.add('no'); ende -= 2000; } }; o.append(b); }); };
+    neu();
+    const iv = setInterval(() => { const t = Math.max(0, Math.ceil((ende - Date.now()) / 1000)); top.querySelector('.tt').textContent = t;
+      if (!t) { clearInterval(iv); const best = Math.max(pkt, getS('sprint', 0)); setS('sprint', best); el.innerHTML = '';
+        el.append(h(`<div class="card center"><div class="big">${pkt}</div><div style="font-size:15px;line-height:1.45">Rechnungen in 60 Sekunden. Deine Bestmarke: ${best}.<br>${pkt >= 20 ? 'Das sitzt.' : 'Probier es gleich noch einmal. Ab 20 sitzt es.'}</div></div>`)); again(el); } }, 200);
+    TIMERS.push(iv);
+  };
+}
+
+/* ---------- Stimmt’s? ---------- */
+function binaer(el, items, links, rechts, intro) {
+  let k = 0, s = 0; items = shuffle(items);
+  function show() {
+    if (k >= items.length) return endDefault(el, s, items.length);
+    const [txt, val, erk] = items[k];
+    el.innerHTML = '';
+    el.append(h(`<p class="lead">${intro}</p>`));
+    el.append(h(`<div class="prog"><span>${k + 1} / ${items.length}</span><span>${s} richtig</span></div>`));
+    const card = h(`<div class="swipe"><span>${txt}</span></div>`); el.append(card);
+    el.append(h(`<div class="hint">← wischen: ${links} · wischen →: ${rechts}</div>`));
+    const r = h(`<div class="row" style="margin-top:10px"><button class="btn">← ${links}</button><button class="btn">${rechts} →</button></div>`); el.append(r);
+    const antw = (wahl) => {
+      if (card.dataset.done) return; card.dataset.done = 1;
+      const ok = wahl === val; if (ok) s++;
+      card.style.transform = `translateX(${wahl ? 14 : -14}px) rotate(${wahl ? 2 : -2}deg)`;
+      card.style.borderColor = ok ? 'var(--green)' : 'var(--bad)';
+      el.append(h(`<div class="fb ${ok ? 'ok' : 'no'}"><b>${val ? rechts : links}.</b> ${erk}</div>`));
+      const w = h('<button class="btn main" style="margin-top:10px;width:100%">Weiter</button>'); w.onclick = () => { k++; show(); }; el.append(w);
+    };
+    r.children[0].onclick = () => antw(false); r.children[1].onclick = () => antw(true);
+    let x0 = null;
+    card.addEventListener('pointerdown', e => { x0 = e.clientX; });
+    card.addEventListener('pointermove', e => { if (x0 !== null && !card.dataset.done) card.style.transform = `translateX(${(e.clientX - x0) / 2}px)`; });
+    card.addEventListener('pointerup', e => { if (x0 === null) return; const dx = e.clientX - x0; x0 = null; if (Math.abs(dx) > 70) antw(dx > 0); else if (!card.dataset.done) card.style.transform = ''; });
+  }
+  show();
+}
+
+const d4 = (el) => binaer(el, [["<span style=\"font-size:22px;white-space:nowrap\">6 + 4 · 2 = 14</span>", true, "Punkt vor Strich: 6 + 8 = 14."], ["<span style=\"font-size:22px;white-space:nowrap\">−7 − 5 = 12</span>", false, "Es treffen sich keine zwei Zeichen. Von −7 noch 5 hinunter: −12."], ["<span style=\"font-size:22px;white-space:nowrap\">(−8) : (−2) = 4</span>", true, "Gleiche Zeichen ergeben plus."], ["<span style=\"font-size:22px;white-space:nowrap\">9 − (−1) = 8</span>", false, "Minus und minus wird plus: 9 + 1 = 10."], ["<span style=\"font-size:22px;white-space:nowrap\">−2² = 4</span>", false, "Die Hochzahl gehört nur zur 2: −4."], ["<span style=\"font-size:22px;white-space:nowrap\">(−2)² = 4</span>", true, "Die Klammer nimmt das Minus mit: (−2) · (−2) = 4."], ["<span style=\"font-size:22px;white-space:nowrap\">30 : 3 · 2 = 5</span>", false, "Von links nach rechts: 10 · 2 = 20."], ["<span style=\"font-size:22px;white-space:nowrap\">−(<i>x</i> − 6) = −<i>x</i> + 6</span>", true, "Minus vor der Klammer dreht beide Zeichen um."], ["<span style=\"font-size:22px;white-space:nowrap\">2 · (<i>a</i> + 4) = 2 · <i>a</i> + 4</span>", false, "Der Faktor gilt auch für die 4: 2 · <i>a</i> + 8."], ["<span style=\"font-size:22px;white-space:nowrap\">5 − 8 + 1 = −2</span>", true, "Von links nach rechts: −3 + 1 = −2."]], 'falsch', 'richtig', 'Stimmt diese Rechnung? Rechne im Kopf nach.');
+
+/* ---------- Was kommt zuerst? ---------- */
+const ZUERST = [["<span style=\"white-space:nowrap\">5 + 3 · 4</span>", "", ["3 · 4", "5 + 3", "5 + 4"], "Punkt vor Strich."], ["<span style=\"white-space:nowrap\">(6 − 2) · 5</span>", "", ["6 − 2", "2 · 5", "6 · 5"], "Die Klammer geht immer vor."], ["<span style=\"white-space:nowrap\">4 · 3²</span>", "", ["3²", "4 · 3", "4²"], "Hoch vor Punkt. Die Hochzahl gehört nur zur 3."], ["<span style=\"white-space:nowrap\">18 : 6 · 3</span>", "", ["18 : 6", "6 · 3", "18 · 3"], "Gleicher Rang, also von links nach rechts."], ["<span style=\"white-space:nowrap\">9 − (4 − 2 · 5)</span>", "", ["2 · 5", "4 − 2", "9 − 4"], "In der Klammer gilt wieder Punkt vor Strich."], ["<span style=\"white-space:nowrap\">12 − 7 + 2</span>", "", ["12 − 7", "7 + 2", "12 + 2"], "Gleicher Rang, also von links nach rechts."], ["<span style=\"white-space:nowrap\">−3² + 8</span>", "", ["3²", "−3 + 8", "2 + 8"], "Zuerst hoch, das Minus kommt danach: −9."], ["<span style=\"white-space:nowrap\">2 − (3 − (1 − 6))</span>", "", ["1 − 6", "3 − 1", "2 − 3"], "Die innerste Klammer kommt zuerst."], ["<span style=\"white-space:nowrap\"><span style=\"display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.15\"><span style=\"border-bottom:1.2px solid #2b2f36;padding:0 3px 1px\">8 + 4</span><span style=\"padding:1px 3px 0\">2 · 3</span></span></span>", "", ["Zähler und Nenner", "4 : 2", "8 : 2"], "Der Bruchstrich wirkt wie zwei Klammern: 12 : 6."]];
+function d12(el) {
+  let k = 0, s = 0;
+  function show() {
+    el.innerHTML = '';
+    if (k >= ZUERST.length) { el.append(h(`<div class="card center"><div class="big">${s} / ${ZUERST.length}</div><div style="font-size:15px;line-height:1.45">${s >= 8 ? 'Du siehst sofort, was zuerst dran ist.' : 'Geh immer der Reihe nach: Klammer, Hoch, Punkt, Strich.'}</div></div>`)); return again(el); }
+    const [a, z, o, e] = ZUERST[k]; el.append(kopf(k, ZUERST.length, s, 'richtig'), h(`<p class="lead">Welche Rechnung kommt als Erstes dran?</p>`), h(`<div class="heft"><div class="hz"><span>${a}</span></div></div>`));
+    const st = h('<div class="steine"></div>'); let fertig = false; el.append(st);
+    shuffle(o.map((x, i) => [x, i])).forEach(([x, i]) => { const b = h(`<button class="stein" data-i="${i}">${x}</button>`); b.onclick = () => { if (fertig) return; fertig = true; const ok = i === 0; if (ok) s++; else b.classList.add('no');
+      st.querySelector('[data-i="0"]').style.cssText = 'border-color:var(--green);background:#e6f4ea'; el.append(h(`<div class="fb ${ok ? 'ok' : 'no'}"><b>${ok ? 'Richtig!' : 'Noch nicht.'}</b> ${e}</div>`)); weiter(el, k + 1 === ZUERST.length, () => { k++; show(); window.scrollTo(0, 0); }); }; st.append(b); });
+  }
+  show();
+}
+
+/* ---------- Meisterleiter ---------- */
+const LEITER = [["<span style=\"white-space:nowrap\">2 + 3 · 3 = …</span>", ["11", "15", "18"], "Punkt vor Strich."], ["<span style=\"white-space:nowrap\">−4 + 9 = …</span>", ["5", "−13", "−5"], "Stell dir ein Thermometer vor."], ["<span style=\"white-space:nowrap\">(8 − 2) : 3 = …</span>", ["2", "6", "10"], "Zuerst die Klammer."], ["<span style=\"white-space:nowrap\">6 − (−6) = …</span>", ["12", "0", "−12"], "Zwei Minus treffen sich."], ["<span style=\"white-space:nowrap\">(−9) · (−2) = …</span>", ["18", "−18", "−11"], "Gleiche Zeichen."], ["<span style=\"white-space:nowrap\">5 · 2² = …</span>", ["20", "100", "40"], "Hoch vor Punkt."], ["<span style=\"white-space:nowrap\">−1 − 2 − 3 = …</span>", ["−6", "6", "0"], "Immer weiter hinunter."], ["<span style=\"white-space:nowrap\">−6² = …</span>", ["−36", "36", "−12"], "Wozu gehört die Hochzahl?"], ["<span style=\"white-space:nowrap\">7 − 2 · (1 − 4) = …</span>", ["13", "1", "−15"], "Klammer, Punkt, dann das Vorzeichen."], ["<span style=\"white-space:nowrap\"><i>x</i> − (2 · <i>x</i> − 5) = …</span>", ["−<i>x</i> + 5", "−<i>x</i> − 5", "3 · <i>x</i> − 5"], "Das Minus dreht beide Zeichen um."], ["<span style=\"white-space:nowrap\">(−2)³ + (−2)² = …</span>", ["−4", "12", "−12"], "Drei Minus ergeben minus, zwei ergeben plus."], ["<span style=\"white-space:nowrap\">−(3 − 5)² − 4 : (−2) = …</span>", ["−2", "−6", "6"], "Klammer, hoch, dann erst das Minus davor."]];
+function d14(el) {
+  let k = 0, j50 = true, jM = true;
+  const stufe = (n) => n < 4 ? 'Lehrling' : n < 8 ? 'Geselle' : 'Meister';
+  function show() {
+    el.innerHTML = '';
+    if (k >= LEITER.length) { el.append(h('<div class="card center"><div class="big">🏆</div><div style="font-size:17px;font-weight:800">Meister! Alle 12 Stufen geschafft.</div></div>')); return again(el); }
+    const [q, o, tipp] = LEITER[k];
+    const leiter = LEITER.map((_, i) => `<div style="flex:1;height:8px;border-radius:2px;background:${i < k ? 'var(--ac)' : i === k ? 'var(--gold)' : '#d5dae1'}"></div>`).join('');
+    el.append(h(`<div><div class="prog"><span>Stufe ${k + 1} von 12 · <b>${stufe(k)}</b></span><span></span></div><div style="display:flex;gap:3px;margin-bottom:12px">${leiter}</div></div>`));
+    const c = h(`<div class="card"><div class="q">${q}</div><div class="opts"></div><div class="row" style="margin-top:10px"><button class="btn j1" ${j50 ? '' : 'disabled'}>½ Halbe-halbe</button><button class="btn j2" ${jM ? '' : 'disabled'}>💬 Frag den Meister</button></div></div>`);
+    const os = c.querySelector('.opts'); const order = shuffle(o.map((t, i) => [t, i]));
+    order.forEach(([t, i]) => { const b = h(`<button class="btn">${t}</button>`); b.dataset.i = i;
+      b.onclick = () => { if (c.dataset.done) return; c.dataset.done = 1;
+        if (i === 0) { b.classList.add('ok'); const w = h('<button class="btn main" style="margin-top:10px;width:100%">Nächste Stufe</button>'); w.onclick = () => { k++; show(); }; c.append(w); }
+        else { b.classList.add('no'); os.querySelector('[data-i="0"]').classList.add('ok'); c.append(h(`<div class="fb no">Ende auf Stufe ${k + 1} – erreicht: <b>${k ? stufe(k - 1) : 'Einsteiger'}</b>. ${tipp}</div>`)); again(c); } };
+      os.append(b); });
+    c.querySelector('.j1').onclick = () => { if (!j50) return; j50 = false; const falsch = [...os.children].filter(b => b.dataset.i !== '0'); pick(falsch).classList.add('dim'); c.querySelector('.j1').disabled = true; };
+    c.querySelector('.j2').onclick = () => { if (!jM) return; jM = false; c.querySelector('.j2').disabled = true; c.insertBefore(h(`<div class="fb ok" style="margin:0 0 10px">💬 Meister: „${tipp}“</div>`), os); };
+    el.append(c);
+  }
+  show();
+}
+
+
+/* ---------- Ampel-Check ---------- */
+const AMPEL = [["Ich kenne die Reihenfolge Klammer, Hoch, Punkt, Strich.", "Box „Reihenfolge“ im Buch abdecken und aufsagen, dann das Video <a href=\"https://elektrofit.at/b1/reg-v1\" target=\"_blank\" rel=\"noopener\">Rechenregeln in Kürze ↗</a>"], ["Bei gleichem Rang rechne ich von links nach rechts.", "REG 1 und im Training 1 die Aufgaben T1-1"], ["Ich weiß, wann aus minus und minus plus wird und wann nicht.", "Box „Vorzeichen“ im Buch mit dem Hinweis „Aber“, dann REG 2 und REG 3 und das Video <a href=\"https://elektrofit.at/b1/reg-v2\" target=\"_blank\" rel=\"noopener\">Erklär’s mir ↗</a>"], ["Ich kenne den Unterschied zwischen −3² und (−3)².", "Denkfalle im Buch, dann REG 7 b) und c)"], ["Ich löse Klammern auf, auch mit einem Minus davor.", "Box „Klammern auflösen“ im Buch, dann REG 5"], ["Ich rechne lange Terme Zeile für Zeile.", "Das Video <a href=\"https://elektrofit.at/b1/reg-v4\" target=\"_blank\" rel=\"noopener\">Schritt für Schritt ↗</a> zu REG 6, dann REG 7"], ["Ich tippe Klammern und Brüche richtig in den Taschenrechner.", "Rechenbeispiel im Buch mit dem Video <a href=\"https://elektrofit.at/b1/reg-v3\" target=\"_blank\" rel=\"noopener\">Schritt für Schritt ↗</a>"]];
+function d17(el) {
+  const wahl = getS('ampel', {}); const out = h('<div></div>');
+  el.innerHTML = ''; el.append(h('<p class="lead">Wie sicher bist du? Sei ehrlich – danach bekommst du einen Plan.</p>'));
+  AMPEL.forEach(([t], i) => {
+    const c = h(`<div class="card" style="padding:10px 12px;margin-bottom:8px"><div style="font-size:14.5px;font-weight:600">${t}</div><div class="amp"><button data-w="g" class="g">kann ich</button><button data-w="y" class="y">so halb</button><button data-w="r" class="r">noch nicht</button></div></div>`);
+    const bs = c.querySelectorAll('button'), setze = (w) => bs.forEach(b => b.classList.toggle('on', b.dataset.w === w));
+    setze(wahl[i]); bs.forEach(b => b.onclick = () => { wahl[i] = b.dataset.w; setS('ampel', wahl); setze(wahl[i]); out.innerHTML = ''; });
+    el.append(c);
+  });
+  const b = h('<button class="btn main" style="width:100%">Mein Plan</button>'); el.append(b, out);
+  b.onclick = () => {
+    const fehlt = AMPEL.filter((_, i) => !wahl[i]).length, rot = AMPEL.filter((_, i) => wahl[i] === 'r'), plan = [...rot, ...AMPEL.filter((_, i) => wahl[i] === 'y')];
+    out.innerHTML = '';
+    if (fehlt) { out.append(h(`<div class="fb no" style="margin-top:12px">Bewerte zuerst alle Punkte. ${fehlt === 1 ? 'Einer fehlt' : fehlt + ' fehlen'} noch.</div>`)); return; }
+    out.append(h(`<div class="card" style="margin-top:12px"><div class="q">Dein Plan</div>${plan.length ? '<ol class="plan">' + plan.map(([t, r]) => `<li>${r}<span>weil: „${t}“</span></li>`).join('') + '</ol>' : '<div style="font-size:15px;line-height:1.45">Du fühlst dich überall sicher. Prüf das mit dem Blitzcheck und der Fehlerjagd.</div>'}</div>`));
+    out.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+}
+const GAMES = { 1: { name: 'Blitzcheck', desc: '10 Fragen mit Erklärung', run: d1 }, 6: { name: 'Fehlerjagd', desc: 'Finde den Fehler im Rechenweg · 8 Rechnungen', run: d6 }, 17: { name: 'Ampel-Check', desc: 'Kannst du das? Schätz dich ein und hol dir deinen Plan', run: d17 },
+ 3: { name: 'Vorzeichen-Sprint', desc: '60 Sekunden: plus oder minus? · Training 1', run: d3 }, 4: { name: 'Stimmt’s?', desc: 'Ist die Rechnung richtig? · Training 2', run: d4 }, 12: { name: 'Was kommt zuerst?', desc: 'Finde den ersten Rechenschritt · Training 3', run: d12 }, 14: { name: 'Die Meisterleiter', desc: '12 Stufen vom Lehrling zum Meister, zwei Joker · Training 4', run: d14 } };
+/* QR-Codes springen direkt ins Spiel, z. B. #d1 */
+function route() { cleanup(); const m = /^#d(\d+)$/.exec(location.hash); if (m && GAMES[m[1]]) open(m[1]); else home(); }
+window.addEventListener('hashchange', route);
+route();
+</script></body></html>

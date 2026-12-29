@@ -86,12 +86,16 @@ b1/ums-l1,https://elektrofit.at/loesungen/b1/ums/,Lösungen Formeln umstellen �
 b1/ums-t,https://elektrofit.at/dateien/b1/ums/UMS_Training_1-4.pdf,Training 1–4 Formeln umstellen (ein PDF)
 b1/ums-n,https://elektrofit.at/dateien/b1/ums/UMS_Meine_Notizen.pdf,Meine Notizen Formeln umstellen – Mitschrift zum Kapitel
 b1/reg-v1,https://elektrofit.at/bald/#reg-v1,Video Rechenregeln (Abschnitt 1.1.1) – Platzhalter
-b1/reg-q1,https://elektrofit.at/bald/#reg-q1,Selbstcheck Rechenregeln – Blitzcheck – Platzhalter
-b1/reg-q2,https://elektrofit.at/bald/#reg-q2,Selbstcheck Rechenregeln – Fehlerjagd – Platzhalter
-b1/reg-q3,https://elektrofit.at/bald/#reg-q3,Selbstcheck Rechenregeln – Ampel-Check – Platzhalter
+b1/reg-q1,https://elektrofit.at/selbstcheck/b1/reg/#d1,Selbstcheck Rechenregeln (Buch) – D1 Blitzcheck
+b1/reg-q2,https://elektrofit.at/selbstcheck/b1/reg/#d6,Selbstcheck Rechenregeln (Buch) – D6 Fehlerjagd
+b1/reg-q3,https://elektrofit.at/selbstcheck/b1/reg/#d17,Selbstcheck Rechenregeln (Buch) – D17 Ampel-Check
+b1/reg-t1-q1,https://elektrofit.at/selbstcheck/b1/reg/#d3,Selbstcheck Rechenregeln (Training 1) – D3 Vorzeichen-Sprint
+b1/reg-t2-q1,https://elektrofit.at/selbstcheck/b1/reg/#d4,Selbstcheck Rechenregeln (Training 2) – D4 Stimmt’s?
+b1/reg-t3-q1,https://elektrofit.at/selbstcheck/b1/reg/#d12,Selbstcheck Rechenregeln (Training 3) – D12 Was kommt zuerst?
+b1/reg-t4-q1,https://elektrofit.at/selbstcheck/b1/reg/#d14,Selbstcheck Rechenregeln (Training 4) – D14 Meisterleiter
 b1/reg-v2,https://elektrofit.at/bald/#reg-v2,Erklär’s mir Warum minus mal minus plus ergibt – Platzhalter
 b1/reg-v3,https://elektrofit.at/bald/#reg-v3,Rechenvideo Rechenbeispiel Datenblatt aus den USA – Platzhalter
 b1/reg-v4,https://elektrofit.at/bald/#reg-v4,Rechenvideo REG 6 – Platzhalter
-b1/reg-l1,https://elektrofit.at/bald/#reg-l1,Lösungen Rechenregeln – Platzhalter
-b1/reg-t,https://elektrofit.at/bald/#reg-t,Training 1–4 Rechenregeln – Platzhalter
-b1/reg-n,https://elektrofit.at/bald/#reg-n,Meine Notizen Rechenregeln – Platzhalter
+b1/reg-l1,https://elektrofit.at/loesungen/b1/reg/,Lösungen Rechenregeln – Buch und Training 1–4 (Sprungmarken werden weitergegeben)
+b1/reg-t,https://elektrofit.at/dateien/b1/reg/REG_Training_1-4.pdf,Training 1–4 Rechenregeln (ein PDF)
+b1/reg-n,https://elektrofit.at/dateien/b1/reg/REG_Meine_Notizen.pdf,Meine Notizen Rechenregeln – Mitschrift zum Kapitel
